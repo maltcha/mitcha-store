@@ -1,31 +1,24 @@
-# Mitcha Store — redesign starter
+MITCHA STORE — ORIGINAL REDESIGN
+Konsep visual: Matcha Garden × Strawberry Cream.
+Tidak menggunakan motif gingham atau susunan visual referensi. Warna, layout, dan copywriting dibuat ulang agar lebih punya identitas Mitcha Store.
 
-## Isi folder
-- `index.html`: homepage, cara order, metode pembayaran, sosial media
-- `produk.html`: katalog dari Supabase, pencarian, filter, pilihan paket
-- `cart.html`: keranjang, form pemesan, checkout WhatsApp
-- `pesanan.html`: riwayat order lokal pada perangkat pelanggan
-- `config.js`: konfigurasi Supabase
-- `style.css`, `app.js`: stylesheet dan fungsi bersama
-- `assets/`: tempat file maskot
+Isi:
+- index.html: homepage
+- produk.html: katalog dan detail paket
+- cart.html: keranjang dan checkout WhatsApp
+- pesanan.html: riwayat order lokal pada perangkat
+- style.css: desain responsif
+- app.js: fungsi katalog, paket, cart, checkout, dan riwayat
+- config.js: konfigurasi Supabase (pertahankan key publishable/anon yang sudah kamu pakai)
+- assets/mascot.png: gunakan folder assets milik repository kamu
 
-## Cara pasang
-1. Upload seluruh isi folder ini ke repository Cloudflare Pages/GitHub.
-2. Salin folder `assets` lama ke folder ini, terutama `assets/mascot.png`.
-3. Pastikan `config.js` berisi URL dan publishable key project Supabase yang benar.
-4. Pastikan tabel `products` dapat dibaca oleh publishable key melalui RLS policy yang sesuai.
-5. Deploy ulang.
-
-## Struktur data yang dipakai
-Tabel `products` dibaca dengan kolom:
-`id, name, category, description, note, packages, active`
-`packages` diharapkan berupa array JSON. Tiap paket memakai `plan` atau `name`, dan `price`.
-
-Keranjang menggunakan localStorage `mitcha_cart`, dengan properti:
-`id, product, category, plan, package, price, qty`.
-
-## Catatan penting
-- Checkout membuka WhatsApp admin `628881780693`.
-- Status riwayat pesanan pada `pesanan.html` hanya disimpan di localStorage perangkat pelanggan. Ini bukan status order real-time dari admin.
-- Bagian metode pembayaran hanya menampilkan QRIS, DANA, dan transfer bank sebagai jenis metode; nomor rekening/akun tidak ditampilkan karena detailnya harus diberikan admin.
-- Pastikan Supabase Row Level Security (RLS) aktif dan jangan pernah menaruh `service_role` key di frontend.
+Pemasangan:
+1. Ekstrak ZIP.
+2. Pastikan folder assets dari repository lama ikut disertakan (khususnya mascot.png).
+3. Upload/replace file website di repository GitHub.
+4. Jangan mengganti config.js dengan key service_role. Gunakan publishable/anon key.
+5. Tunggu GitHub Pages selesai deploy lalu refresh website.
+Catatan:
+- Produk dibaca dari tabel Supabase `products` dengan kolom yang digunakan oleh app.js.
+- Riwayat pesanan tersimpan di localStorage browser, bukan sinkron antarperangkat.
+- Pembayaran tetap dilakukan setelah admin mengonfirmasi stok dan harga.
