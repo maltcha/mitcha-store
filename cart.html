@@ -1,11 +1,122 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8f6"><meta name="description" content="Mitcha Store — your tiny corner of digital happiness."><title>Cart — Mitcha Store</title><link rel="stylesheet" href="./style.css"></head><body><div class="topline">♡ OPEN DAILY · 07.00—00.00 WIB · THANK YOU FOR SHOPPING SMALL ♡</div>
-<header><div class="wrap nav">
-<a class="brand" href="./index.html"><img src="./assets/mascot.png" alt="Mitcha Store"><span><span class="brand-name">Mitcha Store</span><span class="brand-tag" style="display:block">your tiny corner of digital happiness ♡</span></span></a>
-<nav class="navlinks"><a href="./index.html">Beranda</a><a href="./produk.html">Best Seller</a><a href="./index.html#cara-order">Cara Order</a><a href="./index.html#pembayaran">Pembayaran</a></nav>
-<div class="navright"><a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">♡ Chat Admin</a><a class="cart-link" href="./cart.html">🛒 Cart <span class="count" data-cart-count>0</span></a></div>
-</div></header>
-<main class="wrap"><section class="page-hero"><div><span class="eyebrow">✿ READY FOR CHECKOUT?</span><h1>Your shopping bag</h1><p>Cek kembali pilihanmu sebelum menghubungi admin.</p></div></section>
-<div class="cart-layout"><section class="cart-list"><div class="section-head"><div><h2>My Cart</h2><p>Produk pilihanmu.</p></div><a class="small-link" href="./produk.html">＋ Tambah produk</a></div><div id="cartItems"></div></section>
-<aside class="summary"><h3>Order Summary ♡</h3><div class="sum-line"><span>Total katalog</span><b id="cartTotal">Rp0</b></div><p class="hint">Harga akhir dan stok akan dikonfirmasi admin sebelum pembayaran.</p><h3 style="margin-top:18px">Data Pemesan</h3><div class="field"><label for="customerName">Nama</label><input id="customerName" placeholder="Nama kamu"></div><div class="field"><label for="customerDevice">Device Login + merek</label><input id="customerDevice" placeholder="Contoh: HP POCO / Laptop ASUS"></div><div class="field"><label for="customerCity">Lokasi (Kota)</label><input id="customerCity" placeholder="Kota tempat tinggal"></div><button class="btn btn-primary" id="checkoutBtn" style="width:100%">Checkout via WhatsApp ↗</button><p class="hint">Dengan checkout, format pesanan akan dikirim ke WhatsApp admin Mitcha Store.</p></aside></div></main>
-<footer><strong>Mitcha Store ♡</strong>made with love & a little matcha · © Mitcha Store</footer><nav class="mobilebar"><a class="active" href="./index.html"><span>⌂</span>Home</a><a href="./produk.html"><span>♡</span>Products</a><a href="./cart.html"><span>🛒</span>Cart <b data-cart-count>0</b></a><a href="./pesanan.html"><span>📦</span>Orders</a></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script src="./app.js"></script></body></html>
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8eeee">
+  <meta name="description" content="Mitcha Store — your tiny corner of digital happiness.">
+  <title>Cart — Mitcha Store</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<div class="topline">♡ A LITTLE TREAT FOR YOU · THANK YOU FOR SHOPPING SMALL ♡</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="./index.html">
+      <img src="./assets/mascot.png" alt="Mitcha Store">
+      <span>
+        <span class="brand-name">Mitcha Store</span>
+        <span class="brand-tag" style="display:block">your tiny corner of digital happiness ♡</span>
+      </span>
+    </a>
+
+    <nav class="navlinks">
+      <a href="./index.html">Home</a>
+      <a href="./produk.html">Best Seller</a>
+      <a href="./index.html#cara-order">How to Order</a>
+      <a href="./index.html#pembayaran">Payment</a>
+    </nav>
+
+    <div class="navright">
+      <a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">♡ Chat Admin</a>
+      <a class="cart-link" href="./cart.html">♡ Cart <span class="count" data-cart-count>0</span></a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="page-hero">
+    <div>
+      <span class="eyebrow">✿ YOUR LITTLE COLLECTION</span>
+      <h1>Your shopping bag ♡</h1>
+      <p>Take a little look at your picks before checking out, sweetie.</p>
+    </div>
+  </section>
+
+  <div class="cart-layout">
+
+    <section class="cart-list">
+      <div class="section-head">
+        <div>
+          <h2>My Shopping Bag</h2>
+          <p>A little something picked just for you.</p>
+        </div>
+        <a class="small-link" href="./produk.html">＋ Add more</a>
+      </div>
+
+      <div id="cartItems"></div>
+    </section>
+
+    <aside class="summary">
+      <h3>Order Summary ♡</h3>
+
+      <div class="sum-line">
+        <span>Total katalog</span>
+        <b id="cartTotal">Rp0</b>
+      </div>
+
+      <p class="hint">
+        Final price and stock availability will be confirmed by our admin before payment.
+      </p>
+
+      <h3 style="margin-top:18px">Your Details ♡</h3>
+
+      <div class="field">
+        <label for="customerName">Nama</label>
+        <input id="customerName" placeholder="Nama kamu">
+      </div>
+
+      <div class="field">
+        <label for="customerDevice">Device Login + merek</label>
+        <input id="customerDevice" placeholder="Contoh: HP POCO / Laptop ASUS">
+      </div>
+
+      <div class="field">
+        <label for="customerCity">Lokasi (Kota)</label>
+        <input id="customerCity" placeholder="Kota tempat tinggal">
+      </div>
+
+      <button class="btn btn-primary" id="checkoutBtn" style="width:100%">
+        Proceed to Checkout ↗
+      </button>
+
+      <p class="hint">
+        Your order details will be sent directly to Mitcha Store admin via WhatsApp. Thank you, lovely! ♡
+      </p>
+    </aside>
+
+  </div>
+</main>
+
+<footer>
+  <strong>Mitcha Store ♡</strong>
+  made with love & a little matcha · © Mitcha Store
+</footer>
+
+<nav class="mobilebar">
+  <a href="./index.html"><span>⌂</span>Home</a>
+  <a href="./produk.html"><span>♡</span>Products</a>
+  <a class="active" href="./cart.html"><span>🛒</span>Cart <b data-cart-count>0</b></a>
+  <a href="./pesanan.html"><span>📦</span>Orders</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+
+</body>
+</html>
