@@ -234,10 +234,10 @@ function formatProductNotes(note) {
   if (!notes.length) return '';
 
   return `
-    <details class="notes-accordion">
+    <details class="notes-accordion" open>
       <summary>
         <span class="notes-acc-left">
-          <span class="notes-star">★</span>
+          <span class="notes-star">♡</span>
           <span>Info &amp; S&amp;K Paket</span>
         </span>
         <span class="notes-acc-arrow">▾</span>
