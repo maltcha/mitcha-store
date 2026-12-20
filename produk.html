@@ -22,7 +22,7 @@
 </span>
 </a>
 
-<nav class="navlinks" aria-label="Primary">
+<nav class="navlinks">
 <a href="./index.html">Home</a>
 <a class="active" href="./produk.html">Products</a>
 <a href="./index.html#cara-order">How to order</a>
@@ -47,8 +47,8 @@
 </section>
 
 <div class="toolbar">
-<input id="searchProduct" type="search" placeholder="Find your favorite things..." aria-label="Cari produk">
-<select id="filterCategory" aria-label="Filter kategori produk">
+<input id="searchProduct" placeholder="Find your favorite things...">
+<select id="filterCategory">
 <option value="">Semua kategori</option>
 <option>Streaming</option>
 <option>Design & Editing</option>
@@ -67,11 +67,11 @@
 
 </main>
 
-<div class="modal" id="productModal" hidden aria-hidden="true">
+<div class="modal" id="productModal">
 <div class="modal-box">
 <div class="modal-head">
 <h3 id="modalProductName">Detail Produk</h3>
-<button type="button" class="close" data-close-modal aria-label="Tutup modal">×</button>
+<button class="close" data-close-modal>×</button>
 </div>
 
 <p class="muted" id="modalProductDesc"></p>
@@ -91,10 +91,10 @@
 
 <footer>
 <strong>Mitcha Store ♡</strong>
-made with love &amp; a little bow · © Mitcha Store
+made with love & a little bow · © Mitcha Store
 </footer>
 
-<nav class="mobilebar" aria-label="Mobile navigation">
+<nav class="mobilebar">
 <a href="./index.html"><span>⌂</span>Home</a>
 <a class="active" href="./produk.html"><span>♡</span>Products</a>
 <a href="./cart.html"><span>🛒</span>Cart <b data-cart-count>0</b></a>
@@ -106,23 +106,15 @@ made with love &amp; a little bow · © Mitcha Store
 <script src="./app.js"></script>
 
 <script>
-(() => {
-  const q = new URLSearchParams(location.search).get('category');
-  const applyCategory = () => {
-    const f = document.getElementById('filterCategory');
-    if (q && f) {
-      f.value = q;
-      f.dispatchEvent(new Event('change', { bubbles: true }));
-    }
-    window.renderFiltered?.();
-  };
+const q = new URLSearchParams(location.search).get('category');
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyCategory, { once: true });
-  } else {
-    applyCategory();
-  }
-})();
+if(q){
+  document.addEventListener('DOMContentLoaded',()=>{
+    const f = document.getElementById('filterCategory');
+    if(f) f.value = q;
+    setTimeout(()=>window.renderFiltered?.(),500);
+  });
+}
 </script>
 
 </body>
