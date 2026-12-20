@@ -1,50 +1,131 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f7f5"><meta name="description" content="Mitcha Store — Chosen By You."><title>Mitcha Store — Chosen By You ♡</title><link rel="stylesheet" href="./style.css"></head><body><header><div class="wrap nav"><a class="brand" href="./index.html"><img src="./assets/mascot.png" alt="Mitcha Store"><span><span class="brand-name">Mitcha Store</span><span class="brand-tag">your tiny corner of digital happiness ♡</span></span></a><nav class="navlinks"><a class="active" href="./index.html">Home</a><a class="" href="./produk.html">Beli</a><a class="" href="./pesanan.html">Pesanan</a></nav><div class="navright"><a class="cart-link" href="./cart.html">🛒 Keranjang <span class="count" data-cart-count>0</span></a></div></div></header><main class="wrap"><div class="main-sheet"><span class="sheet-tape">✿ MITCHA STORE · OPEN 07.00—00.00 WIB ✿</span><section class="hero-top" id="home"><div><span class="hero-badge">🍓 Strawberry matcha digital shop</span><h1>Mau cari <span>apa hari ini?</span></h1><p>Temukan kebutuhan digital favoritmu. Pilih layanan, tentukan paket, lalu lanjutkan pesanan dengan praktis.</p><div class="hero-actions"><a class="btn btn-primary" href="./produk.html">Mulai belanja ↗</a><button class="btn btn-soft" type="button" id="openRegulations">Regulasi & Garansi</button></div></div><div class="hero-mascot-box"><img src="./assets/mascot.png" alt="Maskot Mitcha Store"><span class="hero-mascot-label">little things, lovely digital days ♡</span></div></section><div class="quick-tabs"><a class="quick-tab" href="#categories">♡ Kategori</a><a class="quick-tab" href="#popular">✦ Terlaris</a><a class="quick-tab" href="#cara-order">✦ Cara order</a><a class="quick-tab" href="#menu-links">🎀 Kontak</a></div><section class="section" id="categories"><div class="section-head"><div><h2>Pilih kategori</h2><p>Langsung cari layanan sesuai kebutuhanmu.</p></div><a class="small-link" href="./produk.html">Lihat semua →</a></div><div class="categories"><a class="cat" href="./produk.html?category=Streaming"><span class="cat-icon">📺</span><b>Streaming</b></a><a class="cat" href="./produk.html?category=Design%20%26%20Editing"><span class="cat-icon">🎨</span><b>Design & Editing</b></a><a class="cat" href="./produk.html?category=Education"><span class="cat-icon">📚</span><b>Education</b></a><a class="cat" href="./produk.html?category=Listening"><span class="cat-icon">🎧</span><b>Listening</b></a><a class="cat" href="./produk.html?category=Top%20Up%20Game"><span class="cat-icon">🎮</span><b>Top Up Game</b></a><a class="cat" href="./produk.html?category=Pulsa%20%26%20Kuota"><span class="cat-icon">📱</span><b>Pulsa & Kuota</b></a></div></section><section class="section" id="popular"><div class="section-head"><div><h2>Menu pilihan</h2><p>Beberapa layanan digital dari Mitcha Store.</p></div><a class="small-link" href="./produk.html">Semua produk →</a></div><div class="product-grid" id="featuredProducts"><div class="empty">Menyiapkan pilihan untukmu...</div></div></section><section class="section" id="cara-order"><div class="section-head"><div><h2>Cara order</h2><p>Empat langkah mudah untuk mulai belanja.</p></div></div><div class="steps"><article class="step"><span class="step-num">1</span><b>Pilih produk</b><p>Tentukan produk dan paket yang kamu inginkan.</p></article><article class="step"><span class="step-num">2</span><b>Masuk keranjang</b><p>Cek kembali daftar pesananmu.</p></article><article class="step"><span class="step-num">3</span><b>Checkout WhatsApp</b><p>Isi detail lalu kirim format order ke admin.</p></article><article class="step"><span class="step-num">4</span><b>Konfirmasi admin</b><p>Tunggu pengecekan stok dan harga sebelum bayar.</p></article></div></section><section class="review-links-box" id="menu-links"><h3>Need a little help? ♡</h3><p>Review, testimoni, dan kanal resmi Mitcha Store.</p><div class="socials"><a href="https://wa.me/628881780693" target="_blank" rel="noopener">💬 WhatsApp Admin</a><a href="https://x.com/seontuh" target="_blank" rel="noopener">🌷 X @seontuh</a><a href="https://t.me/garcnet" target="_blank" rel="noopener">✈️ Telegram</a><a href="https://t.me/chaxium" target="_blank" rel="noopener">💌 Testimoni</a><a href="https://padlet.com/mitchastore/chosen-by-you-s023dhsyix7svmnco8vw" target="_blank" rel="noopener">🎀 Honest Review</a><a href="https://padlet.com/mitchastore/pricelist-chanarra-zg3ale8y6u19uzhx8y" target="_blank" rel="noopener">♡ Pricelist</a></div></section></div></main>  <!-- REGULATIONS MODAL -->
-  <div class="modal" id="regulationsModal">
-    <div class="modal-box regulations-box">
-      <div class="modal-head">
-        <h3>Regulasi & Ketentuan ♡</h3>
-        <button class="close" type="button" data-close-regulations>×</button>
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fdf6f8">
+  <meta name="description" content="Mitcha Store — Chosen By You.">
+  <title>Mitcha Store — Chosen By You ♡</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .socials a:empty,
+    .socials a[href=""],
+    .socials a[href="#"] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">
+        <img src="./assets/mascot.png" alt="Mitcha Store">
+        <span>
+          <span class="brand-name" style="display:block">Mitcha Store</span>
+          <span class="brand-tag" style="display:block">Chosen By You ♡</span>
+        </span>
+      </a>
+
+      <nav class="navlinks">
+        <a class="active" href="./index.html">Home</a>
+        <a href="./produk.html">Pricelist</a>
+        <a href="#cara-order">How to Order</a>
+        <a href="#review-links">Review</a>
+      </nav>
+
+      <div class="navright">
+        <a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin ↗</a>
+        <a class="cart-link" href="./cart.html">🛒 <span class="count" data-cart-count>0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="main-sheet">
+      <span class="sheet-tape">✿ MITCHA STORE · OPEN 07.00–00.00 WIB ✿</span>
+
+      <!-- HERO -->
+      <section class="hero-top" id="home">
+        <div>
+          <span class="hero-badge">🍓 Matcha & Berry Digital Corner</span>
+          <h1>Choose your <span>favorite treats</span> today.</h1>
+          <p>
+            Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="./produk.html">Lihat Semua Pricelist ↗</a>
+            <button class="btn btn-soft" type="button" id="openRegulations">Regulasi & Garansi</button>
+            <a class="btn btn-berry" href="#review-links">Review & Testi ♡</a>
+          </div>
+        </div>
+
+        <div class="hero-mascot-box">
+          <img src="./assets/mascot.png" alt="Maskot Mitcha Store">
+          <span class="hero-mascot-label">Sweet Service • Chosen By You ♡</span>
+        </div>
+      </section>
+
+      <!-- QUICK NAV TABS -->
+      <div class="quick-tabs">
+        <a class="quick-tab" href="#categories">♡ Kategori</a>
+        <a class="quick-tab" href="#popular">✦ Menu Pilihan</a>
+        <a class="quick-tab" href="#cara-order">✦ Cara Order</a>
+        <a class="quick-tab" href="#review-links">🎀 Testimoni & Contact</a>
       </div>
 
-      <p class="muted">Mohon baca ketentuan Mitcha Store sebelum melakukan pemesanan.</p>
+      <!-- CATEGORIES -->
+      <section class="section" id="categories">
+        <div class="section-head">
+          <div>
+            <h2>Pilih Kategori</h2>
+            <p>Langsung masuk ke katalog sesuai kebutuhanmu.</p>
+          </div>
+          <a class="small-link" href="./produk.html">Semua Produk ↗</a>
+        </div>
 
-      <section class="regulation-item">
-        <h4>♡ Regulasi App Premium</h4>
-        <ul>
-          <li>Pastikan bertanya terlebih dahulu mengenai stok dan harga sebelum melakukan pemesanan.</li>
-          <li>Pembayaran dilakukan setelah admin mengonfirmasi ketersediaan stok dan harga.</li>
-          <li>Proses pesanan umumnya membutuhkan waktu maksimal 30–45 menit. Beberapa produk dapat lebih cepat, sedangkan produk tertentu seperti Turnitin dapat membutuhkan waktu lebih lama.</li>
-          <li>Ketentuan garansi mengikuti syarat dan ketentuan masing-masing aplikasi serta supplier.</li>
-          <li>Simpan bukti berhasil login sebagai syarat apabila ingin mengajukan klaim garansi.</li>
-          <li>Ketentuan back premium maksimal 7 hari bukan berarti semua produk mendapatkan garansi 7 hari. Durasi penanganan tetap mengikuti ketentuan supplier.</li>
-          <li>Limit atau batas penggunaan aplikasi bukan termasuk kendala yang ditanggung dalam garansi.</li>
-          <li>Untuk ChatGPT dan Claude, penanganan backfree mengikuti ketentuan produk. Apabila akun terkena banned atau disabled, diberikan satu kali kesempatan penggantian.</li>
-          <li>Kesalahan pemilihan produk atau paket dari pihak pembeli menjadi tanggung jawab pembeli.</li>
-          <li>Pembeli tidak diperbolehkan melakukan perubahan data akun atau aktivitas yang dilarang oleh ketentuan aplikasi.</li>
-        </ul>
+        <div class="categories">
+          <a class="cat" href="./produk.html?category=Streaming">
+            <span class="cat-icon">📺</span>
+            <b>Streaming</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Design%20%26%20Editing">
+            <span class="cat-icon">🎨</span>
+            <b>Design & Editing</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Education">
+            <span class="cat-icon">📚</span>
+            <b>Education</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Listening">
+            <span class="cat-icon">🎧</span>
+            <b>Listening</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Top%20Up%20Game">
+            <span class="cat-icon">🎮</span>
+            <b>Top Up Game</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Pulsa%20%26%20Kuota">
+            <span class="cat-icon">📱</span>
+            <b>Pulsa & Kuota</b>
+          </a>
+        </div>
       </section>
 
-      <section class="regulation-item">
-        <h4>♡ Regulasi OTP & No Refund</h4>
-        <ul>
-          <li>Apabila nomor sudah berhasil mengeluarkan kode OTP, transaksi dianggap berhasil.</li>
-          <li>Jika nomor sudah mengeluarkan OTP tetapi ternyata tidak dapat digunakan, sudah pernah dipakai, atau telah digunakan oleh orang lain, maka tidak ada refund maupun penggantian nomor.</li>
-        </ul>
-      </section>
+      <!-- DOT-LEADER HIGHLIGHT & FEATURED PRODUCTS -->
+      <section class="section" id="popular">
+        <div class="section-head">
+          <div>
+            <h2>Pricelist & Menu Pilihan</h2>
+            <p>Konfirmasi stok dan harga akhir ke admin sebelum pembayaran.</p>
+          </div>
+          <a class="small-link" href="./produk.html">Buka Katalog ↗</a>
+        </div>
 
-      <section class="regulation-item">
-        <h4>♡ Regulasi Garansi</h4>
-        <ul>
-          <li>Garansi mengikuti syarat dan ketentuan aplikasi serta supplier masing-masing.</li>
-          <li>Bukti berhasil login wajib disimpan untuk keperluan klaim garansi.</li>
-          <li>Pengajuan klaim harus disertai bukti kendala yang jelas.</li>
-          <li>Penanganan back premium mengikuti ketentuan supplier dan bukan merupakan garansi universal selama 7 hari.</li>
-          <li>Kendala akibat limit penggunaan atau pelanggaran ketentuan aplikasi tidak termasuk tanggungan garansi.</li>
-        </ul>
-      </section>
-
-      <p class="hint">Dengan melakukan pemesanan, pembeli dianggap telah membaca dan menyetujui ketentuan Mitcha Store. Terima kasih sudah berbelanja! ♡</p>
-    </div>
-  </div>
-
-<div class="modal" id="productModal"><div class="modal-box"><div class="modal-head"><h3 id="modalProductName">Detail Produk</h3><button class="close" data-close-modal>×</button></div><p class="muted" id="modalProductDesc"></p><div id="modalProductNotes" class="product-notes"></div><h4 class="plan-section-label">Pilih plan & durasi</h4><div id="packageOptions"></div><div class="modal-reviews"><h4 class="modal-reviews-title">Ulasan Pembeli</h4><p class="modal-reviews-empty">Belum ada ulasan untuk paket ini.</p></div><p class="hint">Harga dan ketersediaan akhir tetap dikonfirmasi admin sebelum pembayaran.</p></div></div><footer><strong>Mitcha Store ♡</strong>made with 🍓 & matcha · Chosen By You</footer><nav class="mobilebar"><a class="active" href="./index.html"><span>⌂</span>Home</a><a class="" href="./produk.html"><span>▣</span>Beli</a><a class="" href="./pesanan.html"><span>▤</span>Pesanan</a><a class="" href="./cart.html"><span>🛒</span>Keranjang<b data-cart-count>0</b></a><a class="" href="./index.html#menu-links"><span>☰</span>Menu</a></nav><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script><script src="./app.js"></script></body></html>
+        <div class="dot-menu-grid">
+          <div class="dot-card">
+            <span class="dot-card-tape">✿ INFO SINGKAT</span>
+            <h3>Catatan Sebelum Order</h3>
+            <div class="dot-row"><span>Jam operasional</span><span class="dots"></span><b>07.00–00.00 WIB</b></div>
+            <div class="dot-row"><span>Estimasi proses</span><span class="dots"></span><b>Maks. 30–45 mnt</b></div>
+            <div class="dot-row"><span>Cek stok & harga</span><span class="dots"
