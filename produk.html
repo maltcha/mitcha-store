@@ -1,121 +1,129 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff8f6">
-<meta name="description" content="Mitcha Store — your tiny corner of digital happiness.">
-<title>Products — Mitcha Store</title>
-<link rel="stylesheet" href="./style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fdf6f8">
+  <meta name="description" content="Mitcha Store — your tiny corner of digital happiness.">
+  <title>Products — Mitcha Store</title>
+  <link rel="stylesheet" href="./style.css?v=3">
+  <style>
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(12px);
+      z-index: 80;
+      background: var(--matcha-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s ease;
+      box-shadow: var(--shadow);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
 </head>
 <body>
 
-<div class="topline">୨୧ A LITTLE SOMETHING JUST FOR YOU · OPEN 07.00—00.00 WIB ୨୧</div>
+  <div class="topline">୨୧ A LITTLE SOMETHING JUST FOR YOU · OPEN 07.00–00.00 WIB ୨୧</div>
 
-<header>
-<div class="wrap nav">
-<a class="brand" href="./index.html">
-<img src="./assets/mascot.png" alt="Mitcha Store">
-<span>
-<span class="brand-name">Mitcha Store</span>
-<span class="brand-tag" style="display:block">your tiny corner of digital happiness ♡</span>
-</span>
-</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">
+        <img src="./assets/mascot.png" alt="Mitcha Store">
+        <span>
+          <span class="brand-name">Mitcha Store</span>
+          <span class="brand-tag" style="display:block">your tiny corner of digital happiness ♡</span>
+        </span>
+      </a>
 
-<nav class="navlinks">
-<a href="./index.html">Home</a>
-<a class="active" href="./produk.html">Products</a>
-<a href="./index.html#cara-order">How to order</a>
-<a href="./index.html#pembayaran">Payment</a>
-</nav>
+      <nav class="navlinks">
+        <a href="./index.html">Home</a>
+        <a class="active" href="./produk.html">Products</a>
+        <a href="./index.html#cara-order">How to order</a>
+        <a href="./index.html#review-links">Review</a>
+      </nav>
 
-<div class="navright">
-<a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat admin ♡</a>
-<a class="cart-link" href="./cart.html">🛒 Cart <span class="count" data-cart-count>0</span></a>
-</div>
-</div>
-</header>
+      <div class="navright">
+        <a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat admin ♡</a>
+        <a class="cart-link" href="./cart.html">🛒 Cart <span class="count" data-cart-count>0</span></a>
+      </div>
+    </div>
+  </header>
 
-<main class="wrap">
+  <main class="wrap">
+    <section class="page-hero">
+      <div>
+        <span class="eyebrow">♡ THE MITCHA COLLECTION</span>
+        <h1>A collection of little favorites</h1>
+        <p>Temukan digital favorites yang paling pas untuk kebutuhanmu.</p>
+      </div>
+    </section>
 
-<section class="page-hero">
-<div>
-<span class="eyebrow">♡ THE MITCHA COLLECTION</span>
-<h1>A collection of little favorites</h1>
-<p>Temukan digital favorites yang paling pas untuk kebutuhanmu.</p>
-</div>
-</section>
+    <div class="toolbar">
+      <input id="searchProduct" placeholder="Find your favorite things...">
+      <select id="filterCategory">
+        <option value="">Semua kategori</option>
+        <option>Streaming</option>
+        <option>Design &amp; Editing</option>
+        <option>Education</option>
+        <option>Listening</option>
+        <option>Top Up Game</option>
+        <option>Pulsa &amp; Kuota</option>
+        <option>Token Listrik</option>
+        <option>Other</option>
+      </select>
+    </div>
 
-<div class="toolbar">
-<input id="searchProduct" placeholder="Find your favorite things...">
-<select id="filterCategory">
-<option value="">Semua kategori</option>
-<option>Streaming</option>
-<option>Design & Editing</option>
-<option>Education</option>
-<option>Listening</option>
-<option>Top Up Game</option>
-<option>Pulsa & Kuota</option>
-<option>Token Listrik</option>
-<option>Other</option>
-</select>
-</div>
+    <div id="productsGrid" class="product-grid">
+      <div class="empty">Preparing your little favorites... ♡</div>
+    </div>
+  </main>
 
-<div id="productsGrid" class="product-grid">
-<div class="empty">Preparing your little favorites... ♡</div>
-</div>
+  <div class="modal" id="productModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalProductName">Detail Produk</h3>
+        <button type="button" class="close" data-close-modal aria-label="Tutup">×</button>
+      </div>
 
-</main>
+      <p class="muted" id="modalProductDesc"></p>
+      <div id="modalProductNotes" class="product-notes"></div>
 
-<div class="modal" id="productModal">
-<div class="modal-box">
-<div class="modal-head">
-<h3 id="modalProductName">Detail Produk</h3>
-<button class="close" data-close-modal>×</button>
-</div>
+      <h4 class="plan-section-label">1. Pilih Plan &amp; Durasi</h4>
+      <div id="packageOptions"></div>
 
-<p class="muted" id="modalProductDesc"></p>
-<div id="modalProductNotes" class="product-notes"></div>
+      <div class="modal-reviews">
+        <h4 class="modal-reviews-title">Ulasan Pembeli</h4>
+        <p class="modal-reviews-empty">Belum ada ulasan untuk paket ini.</p>
+      </div>
 
-<h4 class="plan-section-label">1. Pilih Plan &amp; Durasi</h4>
-<div id="packageOptions"></div>
+      <p class="hint">Harga dan ketersediaan akhir tetap dikonfirmasi admin sebelum pembayaran.</p>
+    </div>
+  </div>
 
-<div class="modal-reviews">
-<h4 class="modal-reviews-title">Ulasan Pembeli</h4>
-<p class="modal-reviews-empty">Belum ada ulasan untuk paket ini.</p>
-</div>
+  <footer>
+    <strong>Mitcha Store ♡</strong>
+    made with love &amp; a little bow · © Mitcha Store
+  </footer>
 
-<p class="hint">Harga dan ketersediaan akhir tetap dikonfirmasi admin sebelum pembayaran.</p>
-</div>
-</div>
+  <nav class="mobilebar">
+    <a href="./index.html"><span>⌂</span>Home</a>
+    <a class="active" href="./produk.html"><span>♡</span>Products</a>
+    <a href="./cart.html"><span>🛒</span>Cart <b data-cart-count>0</b></a>
+    <a href="./pesanan.html"><span>📦</span>Orders</a>
+  </nav>
 
-<footer>
-<strong>Mitcha Store ♡</strong>
-made with love & a little bow · © Mitcha Store
-</footer>
-
-<nav class="mobilebar">
-<a href="./index.html"><span>⌂</span>Home</a>
-<a class="active" href="./produk.html"><span>♡</span>Products</a>
-<a href="./cart.html"><span>🛒</span>Cart <b data-cart-count>0</b></a>
-<a href="./pesanan.html"><span>📦</span>Orders</a>
-</nav>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./config.js"></script>
-<script src="./app.js"></script>
-
-<script>
-const q = new URLSearchParams(location.search).get('category');
-
-if(q){
-  document.addEventListener('DOMContentLoaded',()=>{
-    const f = document.getElementById('filterCategory');
-    if(f) f.value = q;
-    setTimeout(()=>window.renderFiltered?.(),500);
-  });
-}
-</script>
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
