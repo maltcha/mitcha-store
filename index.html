@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#fdf6f8">
   <meta name="description" content="Mitcha Store — Chosen By You.">
   <title>Mitcha Store — Chosen By You ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <style>
     :root {
@@ -21,21 +24,38 @@
       --muted: #7d6d73;
       --line: #eedce2;
       --shadow: 0 14px 34px rgba(90, 62, 74, 0.08);
+      --font-display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       background: var(--bg);
+      background-image: radial-gradient(var(--strawberry-border) 1px, transparent 1px);
+      background-size: 22px 22px;
       color: var(--ink);
-      font: 14px/1.6 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
       padding-bottom: calc(92px + env(safe-area-inset-bottom));
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; }
-    .wrap { width: min(1040px, calc(100% - 28px)); margin: 0 auto; }
+    button { font-family: var(--font-sans); cursor: pointer; }
+    img { max-width: 100%; height: auto; }
+
+    h1, h2, h3, h4, .brand-name, .modal-head h3, .dot-card h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .wrap { width: min(1040px, calc(100% - 24px)); margin: 0 auto; }
 
     .topline {
       background: var(--matcha-soft);
@@ -44,6 +64,7 @@
       padding: 7px 12px;
       font-size: 10px;
       font-weight: 800;
+      letter-spacing: 0.5px;
       border-bottom: 1px solid #d7e5d2;
     }
 
@@ -57,14 +78,14 @@
     }
 
     .nav {
-      min-height: 68px;
+      min-height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand img, header img {
       width: 42px !important;
       height: 42px !important;
@@ -76,17 +97,17 @@
       padding: 4px;
       border: 1px solid var(--strawberry-border);
     }
-    .brand-name { font-weight: 800; font-size: 18px; color: var(--matcha-dark); line-height: 1.1; }
+    .brand-name { font-size: 17px; color: var(--matcha-dark); line-height: 1.1; }
     .brand-tag { font-size: 10px; color: var(--muted); }
 
-    .navlinks { display: flex; gap: 6px; }
-    .navlinks a { padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .navlinks { display: flex; align-items: center; gap: 6px; }
+    .navlinks a { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--muted); }
     .navlinks a.active, .navlinks a:hover { background: var(--matcha-soft); color: var(--matcha-dark); }
     .navright { display: flex; align-items: center; gap: 8px; }
 
     .btn {
       border: 0;
-      border-radius: 99px;
+      border-radius: 999px;
       padding: 10px 16px;
       font-size: 12px;
       font-weight: 700;
@@ -106,10 +127,11 @@
       gap: 6px;
       background: var(--strawberry-soft);
       border: 1px solid var(--strawberry-border);
-      border-radius: 99px;
-      padding: 8px 12px;
+      border-radius: 999px;
+      padding: 7px 12px;
       font-size: 12px;
       font-weight: 800;
+      white-space: nowrap;
     }
     .count {
       display: inline-grid;
@@ -119,7 +141,7 @@
       padding: 0 5px;
       background: var(--strawberry);
       color: #fff;
-      border-radius: 99px;
+      border-radius: 999px;
       font-size: 10px;
     }
 
@@ -136,7 +158,7 @@
       background: var(--matcha-soft);
       color: var(--matcha-dark);
       border: 1px solid #c9dec3;
-      border-radius: 99px;
+      border-radius: 999px;
       padding: 4px 14px;
       font-size: 10px;
       font-weight: 800;
@@ -156,7 +178,7 @@
       background: var(--strawberry-soft);
       color: #b85472;
       border: 1px solid var(--strawberry-border);
-      border-radius: 99px;
+      border-radius: 999px;
       padding: 5px 12px;
       font-size: 11px;
       font-weight: 700;
@@ -173,18 +195,12 @@
       padding: 16px;
       text-align: center;
     }
-    .hero-mascot-box img {
-      max-width: 210px;
-      width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto 8px;
-    }
+    .hero-mascot-box img { max-width: 210px; width: 100%; display: block; margin: 0 auto 8px; }
     .hero-mascot-label {
       display: inline-block;
       background: #fff;
       border: 1px solid var(--line);
-      border-radius: 99px;
+      border-radius: 999px;
       padding: 4px 12px;
       font-size: 11px;
       font-weight: 700;
@@ -192,7 +208,7 @@
     }
 
     .quick-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
-    .quick-tab { padding: 6px 12px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 12px; font-weight: 700; }
+    .quick-tab { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 12px; font-weight: 700; }
 
     .section { margin-top: 24px; }
     .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -205,30 +221,139 @@
     .cat-icon { font-size: 18px; }
 
     .dot-card { background: #fff; border: 1.5px solid var(--strawberry-border); border-radius: 20px; padding: 18px; }
-    .dot-card-tape { display: inline-block; background: var(--matcha-soft); color: var(--matcha-dark); border-radius: 99px; padding: 2px 10px; font-size: 10px; font-weight: 800; margin-bottom: 8px; }
+    .dot-card-tape { display: inline-block; background: var(--matcha-soft); color: var(--matcha-dark); border-radius: 999px; padding: 2px 10px; font-size: 10px; font-weight: 800; margin-bottom: 8px; }
     .dot-card h3 { margin: 0 0 10px; font-size: 17px; }
     .dot-row { display: flex; align-items: baseline; gap: 8px; margin: 8px 0; font-size: 13px; }
     .dot-row .dots { flex: 1; border-bottom: 1.5px dotted var(--strawberry-border); min-width: 14px; }
 
-    .product-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .product-card { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
-    .product-top { display: flex; justify-content: space-between; align-items: center; }
-    .product-icon { color: var(--strawberry); font-weight: 800; }
-    .tag { background: var(--matcha-soft); color: var(--matcha-dark); padding: 3px 10px; border-radius: 99px; font-size: 10px; font-weight: 800; }
-    .muted { color: var(--muted); font-size: 12px; }
-    .price { font-weight: 800; color: var(--matcha-dark); }
-    .card-actions { display: flex; gap: 8px; margin-top: 4px; }
-    .card-actions .btn { flex: 1; padding: 9px 10px; font-size: 11px; }
+    /* GRID PRODUK 2 KOLOM DI HP */
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .product-card {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(90, 62, 74, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .product-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .product-icon { color: var(--strawberry); font-size: 13px; font-weight: 800; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--matcha-soft);
+      color: var(--matcha-dark);
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 110px;
+    }
+    .product-card h3 { margin: 0; font-size: 14px; line-height: 1.25; color: var(--ink); }
+    .muted { color: var(--muted); font-size: 11px; line-height: 1.4; }
+    .price { font-weight: 800; font-size: 12px; color: var(--matcha-dark); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .card-actions .btn { padding: 8px 6px; font-size: 10px; white-space: nowrap; }
 
-    .modal { display: none; position: fixed; inset: 0; z-index: 60; background: rgba(56, 44, 49, 0.45); align-items: center; justify-content: center; padding: 16px; }
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(56, 44, 49, 0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
     .modal.open { display: flex; }
-    .modal-box { width: min(480px, 100%); max-height: 86vh; overflow-y: auto; background: var(--cream); border: 2px solid var(--strawberry-border); border-radius: 22px; padding: 18px; }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .modal-box {
+      width: min(500px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--cream);
+      border: 2px solid var(--strawberry-border);
+      border-radius: 24px;
+      padding: 18px;
+    }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
     .modal-head h3 { margin: 0; font-size: 19px; }
-    .close { width: 32px; height: 32px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font-size: 18px; line-height: 1; }
-    .hint { font-size: 11px; color: var(--muted); }
+    .close { border: 1px solid var(--line); background: #fff; width: 32px; height: 32px; border-radius: 999px; font-size: 18px; line-height: 1; }
 
-    .socials a:empty, .socials a[href=""], .socials a[href="#"] { display: none !important; }
+    /* REGULASI & GARANSI */
+    .reg-section {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1.5px solid var(--strawberry-border);
+    }
+    .reg-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--matcha-dark);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .reg-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .reg-list ul {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 3px;
+      color: var(--muted);
+    }
+    .reg-bullets { list-style: disc; gap: 5px; color: var(--muted); }
+
+    /* NOTES BOX & PLAN */
+    .notes-box { margin: 12px 0 14px; padding: 12px; border-radius: 16px; background: #fff8fa; border: 1.5px solid var(--strawberry-border); }
+    .notes-box-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed var(--strawberry-border); font-size: 11px; font-weight: 800; color: #b85472; }
+    .notes-badge { background: var(--strawberry); color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 9px; letter-spacing: 0.4px; }
+    .notes-list { margin: 0; padding-left: 16px; display: grid; gap: 5px; font-size: 12px; color: var(--ink); }
+
+    .plan-section-label { font-size: 12px; font-weight: 800; color: var(--matcha-dark); margin: 12px 0 8px; }
+    .plan-group { border: 1px solid var(--line); border-radius: 14px; background: #fff; margin-bottom: 8px; overflow: hidden; }
+    .plan-group-header { width: 100%; border: 0; background: var(--matcha-soft); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; color: var(--matcha-dark); font-weight: 800; font-size: 12px; }
+    .plan-group-count { display: block; font-size: 10px; font-weight: 600; color: var(--muted); }
+    .plan-group-body { display: none; padding: 6px; }
+    .plan-group.open .plan-group-body { display: grid; gap: 6px; }
+    .plan-duration-row { width: 100%; border: 1px solid var(--line); background: var(--cream); border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+    .plan-duration-price { font-weight: 800; color: var(--matcha-dark); }
+    .hint { font-size: 11px; color: var(--muted); margin: 10px 0 0; }
+
+    /* TOAST, FOOTER & MOBILEBAR */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(12px);
+      z-index: 95;
+      background: var(--matcha-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.22s ease;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     footer { text-align: center; padding: 18px 12px 8px; font-size: 12px; color: var(--muted); }
     footer strong { display: block; font-size: 15px; color: var(--matcha-dark); }
@@ -254,7 +379,7 @@
     @media (min-width: 769px) {
       .hero-top { grid-template-columns: 1.2fr 0.8fr; }
       .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     }
   </style>
 </head>
@@ -380,16 +505,55 @@
     </div>
   </main>
 
+  <!-- MODAL REGULASI & GARANSI -->
   <div id="regulationsModal" class="modal">
     <div class="modal-box">
       <div class="modal-head">
         <h3>Regulasi &amp; Garansi</h3>
         <button type="button" class="close" data-close-regulations aria-label="Tutup">×</button>
       </div>
-      <p class="muted">Harap konfirmasi stok dan harga akhir ke admin sebelum melakukan pembayaran. Kirim screenshot login dan testimoni dalam 1 jam setelah pembelian sesuai ketentuan garansi yang berlaku.</p>
+
+      <div class="reg-section">
+        <div class="reg-title">𓂃 Regulasi Order Mitcha Store</div>
+        <ol class="reg-list">
+          <li>
+            <strong>Konfirmasi stok &amp; harga</strong>
+            <ul>
+              <li>Harga dan ketersediaan produk harus dikonfirmasi admin terlebih dahulu.</li>
+              <li>Jangan melakukan pembayaran sebelum admin memberikan konfirmasi.</li>
+              <li>Harga di pricelist bisa saja belum mencakup semua produk yang tersedia.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Estimasi pengerjaan</strong>
+            <ul>
+              <li>Estimasi proses order sekitar 30–45 menit.</li>
+              <li>Beberapa produk bisa selesai kurang dari 10 menit.</li>
+              <li>Produk tertentu seperti Turnitin bisa membutuhkan waktu lebih lama, hingga beberapa jam.</li>
+              <li>Disarankan bertanya kepada admin sebelum melakukan pemesanan.</li>
+            </ul>
+          </li>
+          <li>
+            <strong>Persetujuan regulasi</strong>
+            <ul>
+              <li>Dengan melakukan pemesanan, customer dianggap sudah membaca dan menyetujui seluruh regulasi serta S&amp;K yang berlaku.</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+
+      <div class="reg-section">
+        <div class="reg-title">𓂃 Garansi &amp; Replacement</div>
+        <ul class="reg-list reg-bullets">
+          <li>Garansi mengikuti ketentuan masing-masing aplikasi dan supplier.</li>
+          <li>Customer wajib menyimpan bukti berhasil login sebagai bukti klaim garansi.</li>
+          <li>Proses klaim garansi maksimal 7 hari.</li>
+        </ul>
+      </div>
     </div>
   </div>
 
+  <!-- MODAL PRODUK -->
   <div class="modal" id="productModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -397,7 +561,7 @@
         <button type="button" class="close" data-close-modal aria-label="Tutup">×</button>
       </div>
       <p class="muted" id="modalProductDesc"></p>
-      <div id="modalProductNotes"></div>
+      <div id="modalProductNotes" class="notes-box"></div>
       <h4 class="plan-section-label">1. Pilih Plan &amp; Durasi</h4>
       <div id="packageOptions"></div>
       <p class="hint">Harga dan ketersediaan akhir tetap dikonfirmasi admin sebelum pembayaran.</p>
