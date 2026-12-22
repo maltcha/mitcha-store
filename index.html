@@ -8,173 +8,32 @@
   <title>Mitcha Store — Chosen By You ♡</title>
   <link rel="stylesheet" href="./style.css">
   <style>
-    :root {
-      --bg: #fdf6f8;
-      --cream: #fffdf9;
-      --matcha: #5a7d5c;
-      --matcha-dark: #3f5c41;
-      --matcha-soft: #e7f0e4;
-      --strawberry: #e07a96;
-      --strawberry-soft: #fde8ef;
-      --strawberry-border: #f5c9d7;
-      --ink: #382c31;
-      --muted: #7d6d73;
-      --line: #eedce2;
-      --shadow: 0 14px 34px rgba(90, 62, 74, 0.08);
+    .socials a:empty,
+    .socials a[href=""],
+    .socials a[href="#"] {
+      display: none !important;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 14px/1.6 system-ui, -apple-system, sans-serif;
-      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    .mobile-prod-btn {
+      display: none;
     }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; cursor: pointer; }
-    .wrap { width: min(1040px, calc(100% - 28px)); margin: 0 auto; }
-    .topline {
-      background: var(--matcha-soft); color: var(--matcha-dark);
-      text-align: center; padding: 7px 12px; font-size: 10px; font-weight: 800;
-      border-bottom: 1px solid #d7e5d2;
-    }
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(255, 253, 249, 0.95); border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      min-height: 66px; display: flex; align-items: center;
-      justify-content: space-between; gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand img {
-      width: 42px; height: 42px; max-width: 42px; object-fit: contain; flex: 0 0 auto;
-      border-radius: 14px; background: var(--strawberry-soft); padding: 4px;
-      border: 1px solid var(--strawberry-border);
-    }
-    .brand-name { font-weight: 800; font-size: 17px; color: var(--matcha-dark); line-height: 1.1; }
-    .brand-tag { font-size: 10px; color: var(--muted); }
-    .navlinks { display: flex; gap: 6px; }
-    .navlinks a { padding: 7px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--muted); }
-    .navlinks a.active { background: var(--matcha-soft); color: var(--matcha-dark); }
-    .navright { display: flex; align-items: center; gap: 8px; }
-    .btn {
-      border: 0; border-radius: 99px; padding: 10px 16px; font-size: 12px; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-primary { background: var(--matcha); color: #fff; }
-    .btn-berry { background: var(--strawberry); color: #fff; }
-    .btn-soft { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .cart-link {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: var(--strawberry-soft); border: 1px solid var(--strawberry-border);
-      border-radius: 99px; padding: 7px 12px; font-size: 12px; font-weight: 800;
-    }
-    .count {
-      display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
-      background: var(--strawberry); color: #fff; border-radius: 99px; font-size: 10px;
-    }
-    .main-sheet {
-      position: relative; margin: 24px 0; background: var(--cream);
-      border: 2px solid var(--strawberry-border); border-radius: 26px;
-      padding: 24px 18px 28px; box-shadow: var(--shadow);
-    }
-    .sheet-tape {
-      display: inline-block; background: var(--matcha-soft); color: var(--matcha-dark);
-      border: 1px solid #c9dec3; border-radius: 99px; padding: 4px 14px;
-      font-size: 10px; font-weight: 800; margin-bottom: 12px;
-    }
-    .hero-top { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
-    .hero-badge {
-      display: inline-flex; background: var(--strawberry-soft); color: #b85472;
-      border: 1px solid var(--strawberry-border); border-radius: 99px;
-      padding: 5px 12px; font-size: 11px; font-weight: 700;
-    }
-    .hero-top h1 { margin: 10px 0 8px; font-size: 32px; line-height: 1.12; }
-    .hero-top h1 span { color: var(--matcha); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .hero-mascot-box {
-      background: linear-gradient(150deg, var(--strawberry-soft), var(--matcha-soft));
-      border: 1px solid var(--strawberry-border); border-radius: 22px; padding: 16px; text-align: center;
-    }
-    .hero-mascot-box img { max-width: 210px; width: 100%; height: auto; display: block; margin: 0 auto 8px; }
-    .hero-mascot-label {
-      display: inline-block; background: #fff; border: 1px solid var(--line);
-      border-radius: 99px; padding: 4px 12px; font-size: 11px; font-weight: 700; color: var(--matcha-dark);
-    }
-    .quick-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
-    .quick-tab {
-      padding: 6px 12px; border-radius: 99px; background: #fff;
-      border: 1px solid var(--line); font-size: 12px; font-weight: 700;
-    }
-    .section { margin-top: 24px; }
-    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
-    .section-head h2 { margin: 0; font-size: 20px; color: var(--matcha-dark); }
-    .section-head p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-    .small-link { font-size: 12px; font-weight: 700; color: var(--strawberry); }
-    .categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .cat {
-      display: flex; align-items: center; gap: 8px; padding: 12px;
-      background: #fff; border: 1px solid var(--line); border-radius: 16px; font-size: 13px;
-    }
-    .dot-card {
-      background: #fff; border: 1.5px solid var(--strawberry-border);
-      border-radius: 20px; padding: 18px;
-    }
-    .dot-card-tape {
-      display: inline-block; background: var(--matcha-soft); color: var(--matcha-dark);
-      border-radius: 99px; padding: 2px 10px; font-size: 10px; font-weight: 800; margin-bottom: 8px;
-    }
-    .dot-row { display: flex; align-items: baseline; gap: 8px; margin: 8px 0; font-size: 13px; }
-    .dot-row .dots { flex: 1; border-bottom: 1.5px dotted var(--strawberry-border); min-width: 14px; }
-    .product-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-    .product-card {
-      background: #fff; border: 1.5px solid var(--line); border-radius: 18px;
-      padding: 14px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .product-top { display: flex; justify-content: space-between; align-items: center; }
-    .tag { background: var(--matcha-soft); color: var(--matcha-dark); padding: 3px 10px; border-radius: 99px; font-size: 10px; font-weight: 800; }
-    .price { font-weight: 800; color: var(--matcha-dark); }
-    .card-actions { display: flex; gap: 8px; margin-top: 4px; }
-    .card-actions .btn { flex: 1; padding: 9px 10px; font-size: 11px; }
-    .modal {
-      display: none; position: fixed; inset: 0; z-index: 60;
-      background: rgba(56, 44, 49, 0.45); align-items: center; justify-content: center; padding: 16px;
-    }
-    .modal.open { display: flex; }
-    .modal-box {
-      width: min(480px, 100%); max-height: 86vh; overflow-y: auto;
-      background: var(--cream); border: 2px solid var(--strawberry-border); border-radius: 22px; padding: 18px;
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .close { width: 32px; height: 32px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font-size: 18px; }
-    footer { text-align: center; padding: 18px 12px 8px; font-size: 12px; color: var(--muted); }
-    .mobilebar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      background: rgba(255, 253, 249, 0.96); border-top: 1px solid var(--line);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
-    }
-    .mobilebar a {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 10px; font-weight: 700; color: var(--muted);
-    }
-    .mobilebar a.active { color: var(--matcha-dark); }
-    .mobilebar a b {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
-      background: var(--strawberry-soft); color: #b85472; font-size: 10px;
-    }
-    @media (max-width: 768px) { .navlinks, .nav-cta { display: none; } }
-    @media (min-width: 769px) {
-      .hero-top { grid-template-columns: 1.2fr 0.8fr; }
-      .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 768px) {
+      .mobile-prod-btn {
+        display: inline-flex;
+        padding: 7px 11px;
+        font-size: 11px;
+      }
+      .mobilebar {
+        display: grid !important;
+        z-index: 90;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      }
     }
   </style>
 </head>
 <body>
+
   <div class="topline">୨୧ A LITTLE SOMETHING JUST FOR YOU · OPEN 07.00–00.00 WIB ୨୧</div>
+
   <header>
     <div class="wrap nav">
       <a class="brand" href="./index.html">
@@ -184,15 +43,17 @@
           <span class="brand-tag" style="display:block">Chosen By You ♡</span>
         </span>
       </a>
+
       <nav class="navlinks">
         <a class="active" href="./index.html">Home</a>
         <a href="./produk.html">Pricelist</a>
         <a href="#cara-order">How to Order</a>
         <a href="#review-links">Review</a>
       </nav>
+
       <div class="navright">
         <a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin ↗</a>
-        <a class="btn btn-soft" href="./produk.html">Produk</a>
+        <a class="btn btn-soft mobile-prod-btn" href="./produk.html">Produk</a>
         <a class="cart-link" href="./cart.html">🛒 <span class="count" data-cart-count>0</span></a>
       </div>
     </div>
@@ -201,23 +62,29 @@
   <main class="wrap">
     <div class="main-sheet">
       <span class="sheet-tape">✿ MITCHA STORE · OPEN 07.00–00.00 WIB ✿</span>
+
+      <!-- HERO -->
       <section class="hero-top" id="home">
         <div>
           <span class="hero-badge">🍓 Matcha &amp; Berry Digital Corner</span>
           <h1>Choose your <span>favorite treats</span> today.</h1>
-          <p>Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.</p>
+          <p>
+            Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.
+          </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="./produk.html">Lihat Semua Pricelist ↗</a>
             <button class="btn btn-soft" type="button" id="openRegulations">Regulasi &amp; Garansi</button>
             <a class="btn btn-berry" href="#review-links">Review &amp; Testi ♡</a>
           </div>
         </div>
+
         <div class="hero-mascot-box">
           <img src="./assets/mascot.png" alt="Maskot Mitcha Store">
           <span class="hero-mascot-label">Sweet Service • Chosen By You ♡</span>
         </div>
       </section>
 
+      <!-- QUICK NAV TABS -->
       <div class="quick-tabs">
         <a class="quick-tab" href="#categories">♡ Kategori</a>
         <a class="quick-tab" href="#popular">✦ Menu Pilihan</a>
@@ -225,38 +92,76 @@
         <a class="quick-tab" href="#review-links">🎀 Testimoni &amp; Contact</a>
       </div>
 
+      <!-- CATEGORIES -->
       <section class="section" id="categories">
         <div class="section-head">
-          <div><h2>Pilih Kategori</h2><p>Langsung masuk ke katalog sesuai kebutuhanmu.</p></div>
+          <div>
+            <h2>Pilih Kategori</h2>
+            <p>Langsung masuk ke katalog sesuai kebutuhanmu.</p>
+          </div>
           <a class="small-link" href="./produk.html">Semua Produk ↗</a>
         </div>
+
         <div class="categories">
-          <a class="cat" href="./produk.html?category=Streaming"><span>📺</span><b>Streaming</b></a>
-          <a class="cat" href="./produk.html?category=Design%20%26%20Editing"><span>🎨</span><b>Design &amp; Editing</b></a>
-          <a class="cat" href="./produk.html?category=Education"><span>📚</span><b>Education</b></a>
-          <a class="cat" href="./produk.html?category=Listening"><span>🎧</span><b>Listening</b></a>
-          <a class="cat" href="./produk.html?category=Top%20Up%20Game"><span>🎮</span><b>Top Up Game</b></a>
-          <a class="cat" href="./produk.html?category=Pulsa%20%26%20Kuota"><span>📱</span><b>Pulsa &amp; Kuota</b></a>
+          <a class="cat" href="./produk.html?category=Streaming">
+            <span class="cat-icon">📺</span>
+            <b>Streaming</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Design%20%26%20Editing">
+            <span class="cat-icon">🎨</span>
+            <b>Design &amp; Editing</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Education">
+            <span class="cat-icon">📚</span>
+            <b>Education</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Listening">
+            <span class="cat-icon">🎧</span>
+            <b>Listening</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Top%20Up%20Game">
+            <span class="cat-icon">🎮</span>
+            <b>Top Up Game</b>
+          </a>
+          <a class="cat" href="./produk.html?category=Pulsa%20%26%20Kuota">
+            <span class="cat-icon">📱</span>
+            <b>Pulsa &amp; Kuota</b>
+          </a>
         </div>
       </section>
 
+      <!-- DOT-LEADER HIGHLIGHT & FEATURED PRODUCTS -->
       <section class="section" id="popular">
         <div class="section-head">
-          <div><h2>Pricelist &amp; Menu Pilihan</h2><p>Konfirmasi stok dan harga akhir ke admin sebelum pembayaran.</p></div>
+          <div>
+            <h2>Pricelist &amp; Menu Pilihan</h2>
+            <p>Konfirmasi stok dan harga akhir ke admin sebelum pembayaran.</p>
+          </div>
           <a class="small-link" href="./produk.html">Buka Katalog ↗</a>
         </div>
-        <div class="dot-card">
-          <span class="dot-card-tape">✿ INFO SINGKAT</span>
-          <h3>Catatan Sebelum Order</h3>
-          <div class="dot-row"><span>Jam operasional</span><span class="dots"></span><b>07.00–00.00 WIB</b></div>
-          <div class="dot-row"><span>Estimasi proses</span><span class="dots"></span><b>Maks. 30–45 mnt</b></div>
-          <div class="dot-row"><span>Cek stok &amp; harga</span><span class="dots"></span><b>Via WhatsApp</b></div>
+
+        <div class="dot-menu-grid">
+          <div class="dot-card">
+            <span class="dot-card-tape">✿ INFO SINGKAT</span>
+            <h3>Catatan Sebelum Order</h3>
+            <div class="dot-row"><span>Jam operasional</span><span class="dots"></span><b>07.00–00.00 WIB</b></div>
+            <div class="dot-row"><span>Estimasi proses</span><span class="dots"></span><b>Maks. 30–45 mnt</b></div>
+            <div class="dot-row"><span>Cek stok &amp; harga</span><span class="dots"></span><b>Via WhatsApp</b></div>
+          </div>
         </div>
+
         <div id="featuredProducts" class="product-grid" style="margin-top:14px"></div>
       </section>
 
+      <!-- HOW TO ORDER -->
       <section class="section" id="cara-order">
-        <div class="section-head"><div><h2>Cara Order</h2><p>Ikuti langkah singkat berikut untuk mulai memesan.</p></div></div>
+        <div class="section-head">
+          <div>
+            <h2>Cara Order</h2>
+            <p>Ikuti langkah singkat berikut untuk mulai memesan.</p>
+          </div>
+        </div>
+
         <div class="dot-card">
           <div class="dot-row"><span>1. Pilih layanan di pricelist</span><span class="dots"></span><b>Katalog</b></div>
           <div class="dot-row"><span>2. Konfirmasi stok ke admin</span><span class="dots"></span><b>WhatsApp</b></div>
@@ -264,8 +169,15 @@
         </div>
       </section>
 
+      <!-- REVIEW & CONTACT -->
       <section class="section" id="review-links">
-        <div class="section-head"><div><h2>Testimoni &amp; Contact</h2><p>Cek ulasan pembeli atau hubungi admin secara langsung.</p></div></div>
+        <div class="section-head">
+          <div>
+            <h2>Testimoni &amp; Contact</h2>
+            <p>Cek ulasan pembeli atau hubungi admin secara langsung.</p>
+          </div>
+        </div>
+
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin (WA) ↗</a>
           <a class="btn btn-berry" href="./produk.html">Buka Semua Produk ↗</a>
@@ -274,16 +186,20 @@
     </div>
   </main>
 
+  <!-- MODAL REGULASI -->
   <div id="regulationsModal" class="modal">
     <div class="modal-box">
       <div class="modal-head">
         <h3>Regulasi &amp; Garansi</h3>
         <button type="button" class="close" data-close-regulations aria-label="Tutup">×</button>
       </div>
-      <p class="muted">Harap konfirmasi stok dan harga akhir ke admin sebelum melakukan pembayaran. Kirim screenshot login dan testimoni dalam 1 jam setelah pembelian sesuai ketentuan garansi yang berlaku.</p>
+      <p class="muted">
+        Harap konfirmasi stok dan harga akhir ke admin sebelum melakukan pembayaran. Kirim screenshot login dan testimoni dalam 1 jam setelah pembelian sesuai ketentuan garansi yang berlaku.
+      </p>
     </div>
   </div>
 
+  <!-- MODAL PRODUK -->
   <div class="modal" id="productModal">
     <div class="modal-box">
       <div class="modal-head">
@@ -298,7 +214,10 @@
     </div>
   </div>
 
-  <footer><strong>Mitcha Store ♡</strong> made with love &amp; a little bow · © Mitcha Store</footer>
+  <footer>
+    <strong>Mitcha Store ♡</strong>
+    made with love &amp; a little bow · © Mitcha Store
+  </footer>
 
   <nav class="mobilebar">
     <a class="active" href="./index.html"><span>⌂</span>Home</a>
