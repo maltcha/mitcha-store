@@ -6,59 +6,18 @@
   <meta name="theme-color" content="#fdf6f8">
   <meta name="description" content="Mitcha Store — Chosen By You.">
   <title>Mitcha Store — Chosen By You ♡</title>
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css">
   <style>
-    .socials a:empty,
-    .socials a[href=""],
-    .socials a[href="#"] {
-      display: none !important;
-    }
-
-    .mobile-prod-btn {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      body {
-        padding-bottom: calc(92px + env(safe-area-inset-bottom));
-      }
-      .mobile-prod-btn {
-        display: inline-flex;
-        padding: 7px 11px;
-        font-size: 11px;
-      }
-      .mobilebar {
-        display: grid !important;
-        z-index: 90;
-        padding-bottom: calc(8px + env(safe-area-inset-bottom));
-      }
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(86px + env(safe-area-inset-bottom));
-      transform: translateX(-50%) translateY(12px);
-      z-index: 95;
-      background: var(--matcha-dark);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.22s ease;
-      box-shadow: var(--shadow);
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    /* Guard darurat jika style.css gagal dimuat */
+    img { max-width: 100%; height: auto; }
+    .brand img, header img { width: 42px; height: 42px; object-fit: contain; flex: 0 0 auto; }
+    .hero-mascot-box img { max-width: 220px; width: 100%; margin: 0 auto; display: block; }
+    .modal { display: none; }
+    .modal.open { display: flex; }
+    .socials a:empty, .socials a[href=""], .socials a[href="#"] { display: none !important; }
   </style>
 </head>
 <body>
-
   <div class="topline">୨୧ A LITTLE SOMETHING JUST FOR YOU · OPEN 07.00–00.00 WIB ୨୧</div>
 
   <header>
@@ -80,7 +39,7 @@
 
       <div class="navright">
         <a class="btn btn-primary nav-cta" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin ↗</a>
-        <a class="btn btn-soft mobile-prod-btn" href="./produk.html">Produk</a>
+        <a class="btn btn-soft" href="./produk.html">Produk</a>
         <a class="cart-link" href="./cart.html">🛒 <span class="count" data-cart-count>0</span></a>
       </div>
     </div>
@@ -90,28 +49,23 @@
     <div class="main-sheet">
       <span class="sheet-tape">✿ MITCHA STORE · OPEN 07.00–00.00 WIB ✿</span>
 
-      <!-- HERO -->
       <section class="hero-top" id="home">
         <div>
           <span class="hero-badge">🍓 Matcha &amp; Berry Digital Corner</span>
           <h1>Choose your <span>favorite treats</span> today.</h1>
-          <p>
-            Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.
-          </p>
+          <p>Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="./produk.html">Lihat Semua Pricelist ↗</a>
             <button class="btn btn-soft" type="button" id="openRegulations">Regulasi &amp; Garansi</button>
             <a class="btn btn-berry" href="#review-links">Review &amp; Testi ♡</a>
           </div>
         </div>
-
         <div class="hero-mascot-box">
           <img src="./assets/mascot.png" alt="Maskot Mitcha Store">
           <span class="hero-mascot-label">Sweet Service • Chosen By You ♡</span>
         </div>
       </section>
 
-      <!-- QUICK NAV TABS -->
       <div class="quick-tabs">
         <a class="quick-tab" href="#categories">♡ Kategori</a>
         <a class="quick-tab" href="#popular">✦ Menu Pilihan</a>
@@ -119,7 +73,6 @@
         <a class="quick-tab" href="#review-links">🎀 Testimoni &amp; Contact</a>
       </div>
 
-      <!-- CATEGORIES -->
       <section class="section" id="categories">
         <div class="section-head">
           <div>
@@ -128,36 +81,16 @@
           </div>
           <a class="small-link" href="./produk.html">Semua Produk ↗</a>
         </div>
-
         <div class="categories">
-          <a class="cat" href="./produk.html?category=Streaming">
-            <span class="cat-icon">📺</span>
-            <b>Streaming</b>
-          </a>
-          <a class="cat" href="./produk.html?category=Design%20%26%20Editing">
-            <span class="cat-icon">🎨</span>
-            <b>Design &amp; Editing</b>
-          </a>
-          <a class="cat" href="./produk.html?category=Education">
-            <span class="cat-icon">📚</span>
-            <b>Education</b>
-          </a>
-          <a class="cat" href="./produk.html?category=Listening">
-            <span class="cat-icon">🎧</span>
-            <b>Listening</b>
-          </a>
-          <a class="cat" href="./produk.html?category=Top%20Up%20Game">
-            <span class="cat-icon">🎮</span>
-            <b>Top Up Game</b>
-          </a>
-          <a class="cat" href="./produk.html?category=Pulsa%20%26%20Kuota">
-            <span class="cat-icon">📱</span>
-            <b>Pulsa &amp; Kuota</b>
-          </a>
+          <a class="cat" href="./produk.html?category=Streaming"><span class="cat-icon">📺</span><b>Streaming</b></a>
+          <a class="cat" href="./produk.html?category=Design%20%26%20Editing"><span class="cat-icon">🎨</span><b>Design &amp; Editing</b></a>
+          <a class="cat" href="./produk.html?category=Education"><span class="cat-icon">📚</span><b>Education</b></a>
+          <a class="cat" href="./produk.html?category=Listening"><span class="cat-icon">🎧</span><b>Listening</b></a>
+          <a class="cat" href="./produk.html?category=Top%20Up%20Game"><span class="cat-icon">🎮</span><b>Top Up Game</b></a>
+          <a class="cat" href="./produk.html?category=Pulsa%20%26%20Kuota"><span class="cat-icon">📱</span><b>Pulsa &amp; Kuota</b></a>
         </div>
       </section>
 
-      <!-- DOT-LEADER HIGHLIGHT & FEATURED PRODUCTS -->
       <section class="section" id="popular">
         <div class="section-head">
           <div>
@@ -166,7 +99,6 @@
           </div>
           <a class="small-link" href="./produk.html">Buka Katalog ↗</a>
         </div>
-
         <div class="dot-menu-grid">
           <div class="dot-card">
             <span class="dot-card-tape">✿ INFO SINGKAT</span>
@@ -176,11 +108,9 @@
             <div class="dot-row"><span>Cek stok &amp; harga</span><span class="dots"></span><b>Via WhatsApp</b></div>
           </div>
         </div>
-
         <div id="featuredProducts" class="product-grid" style="margin-top:14px"></div>
       </section>
 
-      <!-- HOW TO ORDER -->
       <section class="section" id="cara-order">
         <div class="section-head">
           <div>
@@ -195,7 +125,6 @@
         </div>
       </section>
 
-      <!-- REVIEW & CONTACT -->
       <section class="section" id="review-links">
         <div class="section-head">
           <div>
@@ -211,20 +140,16 @@
     </div>
   </main>
 
-  <!-- MODAL REGULASI -->
   <div id="regulationsModal" class="modal">
     <div class="modal-box">
       <div class="modal-head">
         <h3>Regulasi &amp; Garansi</h3>
         <button type="button" class="close" data-close-regulations aria-label="Tutup">×</button>
       </div>
-      <p class="muted">
-        Harap konfirmasi stok dan harga akhir ke admin sebelum melakukan pembayaran. Kirim screenshot login dan testimoni dalam 1 jam setelah pembelian sesuai ketentuan garansi yang berlaku.
-      </p>
+      <p class="muted">Harap konfirmasi stok dan harga akhir ke admin sebelum melakukan pembayaran. Kirim screenshot login dan testimoni dalam 1 jam setelah pembelian sesuai ketentuan garansi yang berlaku.</p>
     </div>
   </div>
 
-  <!-- MODAL PRODUK (untuk menu pilihan di Home) -->
   <div class="modal" id="productModal">
     <div class="modal-box">
       <div class="modal-head">
