@@ -178,26 +178,19 @@ function productCard(p) {
 // ================================
 
 function formatProductNotes(note) {
-  if (!note) return '';
-  const notes = String(note)
-    .split(/\r?\n|[;|]|\s+(?=#)/)
-    .map(x => x.trim())
-    .filter(Boolean);
-  if (!notes.length) return '';
+  const raw = String(note || '').trim();
+  const parts = raw
+    ? raw.split(/\r?\n|[;|]|#+/).map(x => x.trim()).filter(Boolean)
+    : ['Baca ketentuan paket dan garansi sebelum checkout.'];
 
   return `
-    <details class="notes-accordion" open>
-      <summary>
-        <span class="notes-acc-left">
-          <span class="notes-star">♡</span>
-          <span>Info &amp; S&amp;K Paket</span>
-        </span>
-        <span class="notes-acc-arrow">▾</span>
-      </summary>
-      <div class="notes-acc-body">
-        ${notes.map(n => `<span class="note-tag">${esc(n)}</span>`).join('')}
-      </div>
-    </details>
+    <div class="notes-box-head">
+      <span>♡ Notes Sebelum Order</span>
+      <span class="notes-badge">INFO</span>
+    </div>
+    <ul class="notes-list">
+      ${parts.map(n => `<li>${esc(n)}</li>`).join('')}
+    </ul>
   `;
 }
 
