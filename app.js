@@ -29,23 +29,32 @@ function read(key, fallback = []) {
   }
 }
 
+function showToast(msg) {
+  let el = document.getElementById('mitchaToast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'mitchaToast';
+    el.className = 'toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
 function getCart() {
   return read(CART_KEY);
 }
 
-// Nama paket di Supabase adalah durasi,
-// misalnya: 1 Hari, 1 Bulan, 3 Bulan.
 function getPackageName(x) {
-  return x?.name || x?.duration || x?.period ||
-    x?.package || 'Paket';
+  return x?.name || x?.duration || x?.period || x?.package || 'Paket';
 }
 
-// Jenis akun, misalnya Sharing atau Private.
 function getPackagePlan(x) {
   return x?.plan || x?.type || 'Paket';
 }
 
-// Helper untuk data yang sudah masuk keranjang.
 function getItemDuration(x) {
   return x?.duration || x?.package || x?.name || 'Paket';
 }
@@ -64,10 +73,7 @@ function saveCart(c) {
 }
 
 function updateCounts() {
-  const n = getCart().reduce(
-    (s, x) => s + (Number(x.qty) || 1), 0
-  );
-
+  const n = getCart().reduce((s, x) => s + (Number(x.qty) || 1), 0);
   document.querySelectorAll('[data-cart-count]').forEach(e => {
     e.textContent = n;
   });
@@ -75,30 +81,11 @@ function updateCounts() {
 
 function addToCart(item) {
   const c = getCart();
-
   const duration = item.duration || item.package || 'Paket';
+  const normalized = { ...item, duration, package: item.package || duration, qty: 1 };
+  const key = [normalized.id, normalized.product, normalized.plan, normalized.duration].join('|');
 
-  const normalized = {
-    ...item,
-    duration,
-    package: item.package || duration,
-    qty: 1
-  };
-
-  const key = [
-    normalized.id,
-    normalized.product,
-    normalized.plan,
-    normalized.duration
-  ].join('|');
-
-  const old = c.find(x => [
-    x.id,
-    x.product,
-    x.plan,
-    x.duration || x.package
-  ].join('|') === key);
-
+  const old = c.find(x => [x.id, x.product, x.plan, x.duration || x.package].join('|') === key);
   if (old) {
     old.qty = (Number(old.qty) || 1) + 1;
     old.duration = old.duration || old.package || duration;
@@ -107,7 +94,7 @@ function addToCart(item) {
   }
 
   saveCart(c);
-  alert('Produk ditambahkan ke keranjang ♡');
+  showToast('Produk ditambahkan ke keranjang ♡');
 }
 
 // ================================
@@ -115,23 +102,14 @@ function addToCart(item) {
 // ================================
 
 function getDb() {
-  if (
-    !window.supabase ||
-    !window.CHANARRA_SUPABASE_URL ||
-    !window.CHANARRA_SUPABASE_KEY
-  ) {
-    return null;
-  }
-
-  return window.supabase.createClient(
-    window.CHANARRA_SUPABASE_URL,
-    window.CHANARRA_SUPABASE_KEY
-  );
+  const url = window.SUPABASE_URL || window.CHANARRA_SUPABASE_URL;
+  const key = window.SUPABASE_KEY || window.CHANARRA_SUPABASE_KEY;
+  if (!window.supabase || !url || !key) return null;
+  return window.supabase.createClient(url, key);
 }
 
 async function fetchProducts() {
   const db = getDb();
-
   if (!db) return [];
 
   const { data, error } = await db
@@ -145,13 +123,8 @@ async function fetchProducts() {
     return [];
   }
 
-  // Urutkan produk A-Z.
   return (data || []).sort((a, b) =>
-    String(a.name || '').localeCompare(
-      String(b.name || ''),
-      'id',
-      { sensitivity: 'base' }
-    )
+    String(a.name || '').localeCompare(String(b.name || ''), 'id', { sensitivity: 'base' })
   );
 }
 
@@ -160,16 +133,20 @@ function packageList(p) {
 }
 
 function packagePrice(p) {
-  const prices = packageList(p)
-    .map(x => Number(x.price) || 0)
-    .filter(Boolean);
-
+  const prices = packageList(p).map(x => Number(x.price) || 0).filter(Boolean);
   return prices.length ? Math.min(...prices) : 0;
 }
 
 // ================================
 // PRODUCT CARD
 // ================================
+
+let productsCache = [];
+let activeModalProductId = null;
+
+function findProduct(id) {
+  return productsCache.find(p => String(p.id ?? p.name) === String(id));
+}
 
 function productCard(p) {
   const min = packagePrice(p);
@@ -181,29 +158,14 @@ function productCard(p) {
         <span class="product-icon">♡</span>
         <span class="tag">${esc(p.category || 'Other')}</span>
       </div>
-
       <h3>${esc(p.name)}</h3>
-
-      <div class="muted">
-        ${esc(p.description || 'Digital product')}
-      </div>
-
-      <div class="price">
-        ${min ? `Mulai ${money(min)}` : 'Cek paket tersedia'}
-      </div>
-
+      <div class="muted">${esc(p.description || 'Digital product')}</div>
+      <div class="price">${min ? `Mulai ${money(min)}` : 'Cek paket tersedia'}</div>
       <div class="card-actions">
-        <button
-          class="btn btn-soft"
-          onclick="showProduct('${esc(productId)}')"
-        >
+        <button type="button" class="btn btn-soft" data-action="detail" data-id="${esc(productId)}">
           Lihat Detail
         </button>
-
-        <button
-          class="btn btn-primary"
-          onclick="quickAdd('${esc(productId)}')"
-        >
+        <button type="button" class="btn btn-primary" data-action="add" data-id="${esc(productId)}">
           ＋ Keranjang
         </button>
       </div>
@@ -211,26 +173,16 @@ function productCard(p) {
   `;
 }
 
-let productsCache = [];
-
-function findProduct(id) {
-  return productsCache.find(
-    p => String(p.id ?? p.name) === String(id)
-  );
-}
-
 // ================================
-// PRODUCT NOTES
+// PRODUCT NOTES & MODAL
 // ================================
 
 function formatProductNotes(note) {
   if (!note) return '';
-
   const notes = String(note)
     .split(/\r?\n|[;|]|\s+(?=#)/)
     .map(x => x.trim())
     .filter(Boolean);
-
   if (!notes.length) return '';
 
   return `
@@ -249,45 +201,23 @@ function formatProductNotes(note) {
   `;
 }
 
-// ================================
-// TOGGLE ACCORDION PLAN
-// ================================
-
-function togglePlanGroup(btn) {
-  btn.closest('.plan-group')?.classList.toggle('open');
-}
-
-// ================================
-// PRODUCT DETAIL
-// ================================
-
 function showProduct(id) {
   const p = findProduct(id);
-  if (!p) return;
-
   const box = document.getElementById('productModal');
-  if (!box) return;
+  if (!p || !box) return;
 
+  activeModalProductId = String(p.id ?? p.name);
   document.getElementById('modalProductName').textContent = p.name;
-
-  document.getElementById('modalProductDesc').textContent =
-    p.description || 'Pilih paket yang tersedia.';
+  document.getElementById('modalProductDesc').textContent = p.description || 'Pilih paket yang tersedia.';
 
   const notes = document.getElementById('modalProductNotes');
-  if (notes) {
-    notes.innerHTML = formatProductNotes(p.note);
-  }
+  if (notes) notes.innerHTML = formatProductNotes(p.note);
 
   const list = packageList(p);
   const options = document.getElementById('packageOptions');
-  const productId = esc(String(p.id ?? p.name));
 
   if (!list.length) {
-    options.innerHTML = `
-      <p class="muted">
-        Belum ada paket yang ditampilkan. Silakan chat admin.
-      </p>
-    `;
+    options.innerHTML = `<p class="muted">Belum ada paket yang ditampilkan. Silakan chat admin.</p>`;
     box.classList.add('open');
     return;
   }
@@ -299,33 +229,20 @@ function showProduct(id) {
     grouped[plan].push({ item: x, index: i });
   });
 
-  const planNames = Object.keys(grouped);
-
-  options.innerHTML = planNames.map((plan, gIdx) => {
+  options.innerHTML = Object.keys(grouped).map((plan, gIdx) => {
     const items = grouped[plan];
-    const isOpen = gIdx === 0 ? 'open' : '';
-
     return `
-      <div class="plan-group ${isOpen}">
-        <button
-          type="button"
-          class="plan-group-header"
-          onclick="togglePlanGroup(this)"
-        >
+      <div class="plan-group ${gIdx === 0 ? 'open' : ''}">
+        <button type="button" class="plan-group-header" data-toggle-plan>
           <span>
             <span class="plan-group-title">${esc(plan)}</span>
             <span class="plan-group-count">${items.length} pilihan durasi</span>
           </span>
           <span class="plan-chevron">▾</span>
         </button>
-
         <div class="plan-group-body">
           ${items.map(({ item, index }) => `
-            <button
-              type="button"
-              class="plan-duration-row"
-              onclick="choosePackage('${productId}', ${index})"
-            >
+            <button type="button" class="plan-duration-row" data-choose-index="${index}">
               <span class="plan-duration-name">${esc(getPackageName(item))}</span>
               <span class="plan-duration-price">${money(item.price)}</span>
             </button>
@@ -338,16 +255,10 @@ function showProduct(id) {
   box.classList.add('open');
 }
 
-// ================================
-// CHOOSE PACKAGE
-// ================================
-
 function choosePackage(id, i) {
   const p = findProduct(id);
-  if (!p) return;
-
-  const x = packageList(p)[i];
-  if (!x) return;
+  const x = p && packageList(p)[i];
+  if (!p || !x) return;
 
   const plan = getPackagePlan(x);
   const duration = getPackageName(x);
@@ -356,63 +267,42 @@ function choosePackage(id, i) {
     id: p.id ?? p.name,
     product: p.name,
     category: p.category || '',
-
     plan,
     package: duration,
     duration,
-
     price: Number(x.price) || 0
   });
 
-  document
-    .getElementById('productModal')
-    ?.classList.remove('open');
+  document.getElementById('productModal')?.classList.remove('open');
 }
 
 function quickAdd(id) {
   const p = findProduct(id);
   if (!p) return;
-
   const pk = packageList(p);
-
-  if (pk.length === 1) {
-    choosePackage(id, 0);
-  } else {
-    showProduct(id);
-  }
+  if (pk.length === 1) choosePackage(id, 0);
+  else showProduct(id);
 }
 
 // ================================
-// RENDER PRODUCTS
+// RENDER PRODUCTS & FEATURED
 // ================================
 
 async function renderProducts() {
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
 
-  grid.innerHTML = `
-    <div class="empty">
-      Memuat produk Mitcha Store... ♡
-    </div>
-  `;
-
+  grid.innerHTML = `<div class="empty">Memuat produk Mitcha Store... ♡</div>`;
   productsCache = await fetchProducts();
 
-  const wanted = new URLSearchParams(location.search)
-    .get('category');
-
+  const wanted = new URLSearchParams(location.search).get('category');
   if (wanted) {
     const filter = document.getElementById('filterCategory');
     if (filter) filter.value = wanted;
   }
 
   if (!productsCache.length) {
-    grid.innerHTML = `
-      <div class="empty">
-        Produk belum dapat dimuat.
-        Periksa koneksi Supabase dan kebijakan akses tabel products.
-      </div>
-    `;
+    grid.innerHTML = `<div class="empty">Produk belum dapat dimuat. Periksa koneksi Supabase dan kebijakan akses tabel products.</div>`;
     return;
   }
 
@@ -423,50 +313,31 @@ function renderFiltered() {
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
 
-  const q = (
-    document.getElementById('searchProduct')?.value || ''
-  ).toLowerCase();
-
-  const cat = (
-    document.getElementById('filterCategory')?.value || ''
-  );
+  const q = (document.getElementById('searchProduct')?.value || '').toLowerCase();
+  const cat = document.getElementById('filterCategory')?.value || '';
 
   const list = productsCache.filter(p =>
     (!cat || p.category === cat) &&
-    (
-      `${p.name} ${p.category} ${p.description || ''} ${p.note || ''}`
-    ).toLowerCase().includes(q)
+    (`${p.name} ${p.category} ${p.description || ''} ${p.note || ''}`).toLowerCase().includes(q)
   );
 
   grid.innerHTML = list.length
     ? list.map(productCard).join('')
-    : `
-      <div class="empty">
-        Produk tidak ditemukan. Coba kata kunci lain yaa ♡
-      </div>
-    `;
+    : `<div class="empty">Produk tidak ditemukan. Coba kata kunci lain yaa ♡</div>`;
 }
-
-// ================================
-// FEATURED PRODUCTS
-// ================================
 
 async function renderFeatured() {
   const el = document.getElementById('featuredProducts');
   if (!el) return;
 
-  productsCache = await fetchProducts();
-
+  if (!productsCache.length) productsCache = await fetchProducts();
   if (productsCache.length) {
-    el.innerHTML = productsCache
-      .slice(0, 4)
-      .map(productCard)
-      .join('');
+    el.innerHTML = productsCache.slice(0, 4).map(productCard).join('');
   }
 }
 
 // ================================
-// CART PAGE
+// CART, CHECKOUT & ORDERS
 // ================================
 
 function renderCart() {
@@ -474,190 +345,77 @@ function renderCart() {
   if (!el) return;
 
   const c = getCart();
+  const totalEl = document.getElementById('cartTotal');
 
   if (!c.length) {
-    el.innerHTML = `
-      <div class="empty">
-        Keranjangmu masih kosong ♡
-        <br>
-        <a class="small-link" href="./produk.html">
-          Yuk pilih produk dulu
-        </a>
-      </div>
-    `;
-
-    const total = document.getElementById('cartTotal');
-
-    if (total) total.textContent = money(0);
-
+    el.innerHTML = `<div class="empty">Keranjangmu masih kosong ♡<br><a class="small-link" href="./produk.html">Yuk pilih produk dulu</a></div>`;
+    if (totalEl) totalEl.textContent = money(0);
     return;
   }
 
   el.innerHTML = c.map((x, i) => {
-    const plan = getItemPlan(x);
-    const duration = getItemDuration(x);
     const qty = Number(x.qty) || 1;
-
     return `
       <div class="cart-row">
         <div>
           <h3>${esc(x.product || 'Produk')}</h3>
-
-          <div class="muted">
-            ${esc(plan)} · ${esc(duration)}
-          </div>
-
-          <div class="price">
-            ${money(x.price)}
-          </div>
-
+          <div class="muted">${esc(getItemPlan(x))} · ${esc(getItemDuration(x))}</div>
+          <div class="price">${money(x.price)}</div>
           <div class="qty">
-            <button
-              type="button"
-              onclick="changeQty(${i},-1)"
-            >
-              −
-            </button>
-
+            <button type="button" onclick="changeQty(${i},-1)">−</button>
             <b>${qty}</b>
-
-            <button
-              type="button"
-              onclick="changeQty(${i},1)"
-            >
-              ＋
-            </button>
-
-            <button
-              type="button"
-              class="cart-remove"
-              onclick="removeItem(${i})"
-            >
-              Hapus
-            </button>
+            <button type="button" onclick="changeQty(${i},1)">＋</button>
+            <button type="button" class="cart-remove" onclick="removeItem(${i})">Hapus</button>
           </div>
         </div>
-
-        <b>
-          ${money((Number(x.price) || 0) * qty)}
-        </b>
+        <b>${money((Number(x.price) || 0) * qty)}</b>
       </div>
     `;
   }).join('');
 
-  const total = document.getElementById('cartTotal');
-
-  if (total) {
-    total.textContent = money(
-      c.reduce(
-        (s, x) =>
-          s + (Number(x.price) || 0) * (Number(x.qty) || 1),
-        0
-      )
-    );
+  if (totalEl) {
+    totalEl.textContent = money(c.reduce((s, x) => s + (Number(x.price) || 0) * (Number(x.qty) || 1), 0));
   }
 }
-
-// ================================
-// CHANGE QUANTITY
-// ================================
 
 function changeQty(i, d) {
   const c = getCart();
-
   if (!Number.isInteger(i) || !c[i]) return;
-
   c[i].qty = (Number(c[i].qty) || 1) + d;
-
-  if (c[i].qty <= 0) {
-    c.splice(i, 1);
-  }
-
+  if (c[i].qty <= 0) c.splice(i, 1);
   saveCart(c);
   renderCart();
 }
-
-// ================================
-// REMOVE ITEM
-// ================================
 
 function removeItem(i) {
   const c = getCart();
-
-  if (!Number.isInteger(i) || i < 0 || i >= c.length) {
-    return;
-  }
-
+  if (!Number.isInteger(i) || i < 0 || i >= c.length) return;
   c.splice(i, 1);
-
   saveCart(c);
   renderCart();
 }
 
-// ================================
-// CHECKOUT
-// ================================
-
 function checkout() {
   const c = getCart();
+  if (!c.length) return showToast('Keranjang masih kosong yaa ♡');
 
-  if (!c.length) {
-    alert('Keranjang masih kosong yaa ♡');
-    return;
-  }
-
-  const name = document
-    .getElementById('customerName')
-    ?.value.trim();
-
-  const device = document
-    .getElementById('customerDevice')
-    ?.value.trim();
-
-  const city = document
-    .getElementById('customerCity')
-    ?.value.trim();
+  const name = document.getElementById('customerName')?.value.trim();
+  const device = document.getElementById('customerDevice')?.value.trim();
+  const city = document.getElementById('customerCity')?.value.trim();
 
   if (!name || !device || !city) {
-    alert(
-      'Lengkapi nama, device login, dan lokasi kota dulu yaa.'
-    );
-    return;
+    return showToast('Lengkapi nama, device login, dan kota dulu yaa.');
   }
 
-  const total = c.reduce(
-    (s, x) =>
-      s + (Number(x.price) || 0) * (Number(x.qty) || 1),
-    0
-  );
-
+  const total = c.reduce((s, x) => s + (Number(x.price) || 0) * (Number(x.qty) || 1), 0);
   const lines = c.map((x, i) => {
-    const plan = getItemPlan(x);
-    const duration = getItemDuration(x);
     const qty = Number(x.qty) || 1;
-
-    return `${i + 1}. ${x.product}
-   Plan: ${plan}
-   Durasi: ${duration}
-   Jumlah: ${qty}
-   Harga katalog: ${money(x.price)}
-   Subtotal: ${money((Number(x.price) || 0) * qty)}`;
+    return `${i + 1}. ${x.product}\n   Plan: ${getItemPlan(x)}\n   Durasi: ${getItemDuration(x)}\n   Jumlah: ${qty}\n   Subtotal: ${money((Number(x.price) || 0) * qty)}`;
   }).join('\n\n');
 
-  const msg = `୨୧ FORM ORDER MITCHA STORE ୨୧
-
-Nama: ${name}
-
-${lines}
-
-Total katalog: ${money(total)}
-Device Login: ${device}
-Lokasi (Kota): ${city}
-
-haloo, kak cha! ^^ aku mau order nihh >< boleh bantu cek stocknya dulu? kalau masih ready, kabarin aku buat lanjut payment-nya, yaa. makasih banyak, kak! ♡`;
+  const msg = `୨୧ FORM ORDER MITCHA STORE ୨୧\n\nNama: ${name}\n\n${lines}\n\nTotal katalog: ${money(total)}\nDevice Login: ${device}\nLokasi (Kota): ${city}\n\nhaloo, kak cha! ^^ aku mau order nihh >< boleh bantu cek stocknya dulu? kalau masih ready, kabarin aku buat lanjut payment-nya, yaa. makasih banyak, kak! ♡`;
 
   const orders = read(ORDER_KEY);
-
   orders.unshift({
     id: 'MS' + Date.now(),
     date: new Date().toISOString(),
@@ -668,167 +426,96 @@ haloo, kak cha! ^^ aku mau order nihh >< boleh bantu cek stocknya dulu? kalau ma
     total,
     status: 'Menunggu konfirmasi admin'
   });
+  localStorage.setItem(ORDER_KEY, JSON.stringify(orders));
 
-  localStorage.setItem(
-    ORDER_KEY,
-    JSON.stringify(orders)
-  );
-
-  window.open(
-    `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`,
-    '_blank',
-    'noopener'
-  );
-
+  window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   localStorage.removeItem(CART_KEY);
-
   updateCounts();
   renderCart();
 }
-
-// ================================
-// ORDER HISTORY
-// ================================
 
 function renderOrders() {
   const el = document.getElementById('ordersList');
   if (!el) return;
 
   const orders = read(ORDER_KEY);
-
   el.innerHTML = orders.length
     ? orders.map(o => `
       <article class="panel" style="margin-bottom:12px">
-
-        <div style="
-          display:flex;
-          justify-content:space-between;
-          gap:10px;
-          flex-wrap:wrap;
-        ">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
           <b>${esc(o.id)}</b>
-
-          <span class="tag">
-            ${esc(o.status || 'Menunggu konfirmasi admin')}
-          </span>
+          <span class="tag">${esc(o.status || 'Menunggu konfirmasi admin')}</span>
         </div>
-
-        <div class="muted">
-          ${new Date(o.date).toLocaleString('id-ID')}
-        </div>
-
+        <div class="muted">${new Date(o.date).toLocaleString('id-ID')}</div>
         <div style="margin:10px 0">
           ${(o.items || []).map(x => {
-            const plan = getItemPlan(x);
-            const duration = getItemDuration(x);
             const qty = Number(x.qty) || 1;
-
-            return `
-              <div class="sum-line">
-                <span>
-                  ${esc(x.product)}
-                  · ${esc(plan)}
-                  · ${esc(duration)}
-                  × ${qty}
-                </span>
-
-                <b>
-                  ${money((Number(x.price) || 0) * qty)}
-                </b>
-              </div>
-            `;
+            return `<div class="sum-line"><span>${esc(x.product)} · ${esc(getItemPlan(x))} · ${esc(getItemDuration(x))} × ${qty}</span><b>${money((Number(x.price) || 0) * qty)}</b></div>`;
           }).join('')}
         </div>
-
-        <div class="sum-line sum-total">
-          <span>Total katalog</span>
-          <b>${money(o.total)}</b>
-        </div>
-
-        <div class="hint">
-          Status ini tersimpan di perangkat ini
-          dan belum diperbarui otomatis oleh admin.
-        </div>
-
+        <div class="sum-line sum-total"><span>Total katalog</span><b>${money(o.total)}</b></div>
       </article>
     `).join('')
-    : `
-      <div class="empty">
-        Belum ada riwayat order di perangkat ini ♡
-      </div>
-    `;
+    : `<div class="empty">Belum ada riwayat order di perangkat ini ♡</div>`;
 }
 
 // ================================
-// MODAL REGULATIONS
+// EVENTS & INIT
 // ================================
 
 function setupRegulations() {
-  document.getElementById('openRegulations')
-    ?.addEventListener('click', () => {
-      document
-        .getElementById('regulationsModal')
-        ?.classList.add('open');
-    });
-
-  document.querySelectorAll('[data-close-regulations]')
-    .forEach(b => {
-      b.addEventListener('click', () => {
-        document
-          .getElementById('regulationsModal')
-          ?.classList.remove('open');
-      });
-    });
-
-  document.getElementById('regulationsModal')
-    ?.addEventListener('click', e => {
-      if (e.target.id === 'regulationsModal') {
-        e.currentTarget.classList.remove('open');
-      }
-    });
+  const modal = document.getElementById('regulationsModal');
+  document.getElementById('openRegulations')?.addEventListener('click', () => modal?.classList.add('open'));
+  document.querySelectorAll('[data-close-regulations]').forEach(b =>
+    b.addEventListener('click', () => modal?.classList.remove('open'))
+  );
+  modal?.addEventListener('click', e => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
 }
-
-// ================================
-// INITIALIZATION
-// ================================
 
 document.addEventListener('DOMContentLoaded', () => {
   updateCounts();
-
   renderFeatured();
   renderProducts();
   renderCart();
   renderOrders();
-
-  document.getElementById('searchProduct')
-    ?.addEventListener('input', renderFiltered);
-
-  document.getElementById('filterCategory')
-    ?.addEventListener('change', renderFiltered);
-
-  document.getElementById('checkoutBtn')
-    ?.addEventListener('click', checkout);
-
-  document.querySelectorAll('[data-close-modal]')
-    .forEach(b => {
-      b.addEventListener('click', () => {
-        document
-          .getElementById('productModal')
-          ?.classList.remove('open');
-      });
-    });
-
   setupRegulations();
+
+  document.getElementById('searchProduct')?.addEventListener('input', renderFiltered);
+  document.getElementById('filterCategory')?.addEventListener('change', renderFiltered);
+  document.getElementById('checkoutBtn')?.addEventListener('click', checkout);
+
+  document.addEventListener('click', e => {
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+      const id = actionBtn.dataset.id;
+      if (actionBtn.dataset.action === 'detail') showProduct(id);
+      if (actionBtn.dataset.action === 'add') quickAdd(id);
+      return;
+    }
+
+    const planHeader = e.target.closest('[data-toggle-plan]');
+    if (planHeader) {
+      planHeader.closest('.plan-group')?.classList.toggle('open');
+      return;
+    }
+
+    const chooseBtn = e.target.closest('[data-choose-index]');
+    if (chooseBtn && activeModalProductId != null) {
+      choosePackage(activeModalProductId, Number(chooseBtn.dataset.chooseIndex));
+      return;
+    }
+
+    if (e.target.closest('[data-close-modal]') || e.target.id === 'productModal') {
+      document.getElementById('productModal')?.classList.remove('open');
+    }
+  });
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
-      document
-        .getElementById('regulationsModal')
-        ?.classList.remove('open');
-
-      document
-        .getElementById('productModal')
-        ?.classList.remove('open');
+      document.getElementById('regulationsModal')?.classList.remove('open');
+      document.getElementById('productModal')?.classList.remove('open');
     }
   });
 
