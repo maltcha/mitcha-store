@@ -6,12 +6,81 @@
   <meta name="theme-color" content="#fdf6f8">
   <meta name="description" content="Mitcha Store — Chosen By You.">
   <title>Mitcha Store — Chosen By You ♡</title>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
   <style>
     .socials a:empty,
     .socials a[href=""],
     .socials a[href="#"] {
       display: none !important;
+    }
+
+    /* Safeguard layout mobile agar tetap rapi meski cache style.css lama masih tersimpan */
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero-mascot-box {
+      text-align: center;
+    }
+    .hero-mascot-box img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 8px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .quick-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .quick-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 14px;
+      text-decoration: none;
+    }
+    .dot-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 8px 0;
+    }
+    .dot-row .dots {
+      flex: 1;
+      border-bottom: 1.5px dotted rgba(90, 125, 92, 0.45);
+      min-width: 16px;
+    }
+    @media (min-width: 768px) {
+      .hero-top {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+      .categories {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
     }
   </style>
 </head>
@@ -48,15 +117,15 @@
       <!-- HERO -->
       <section class="hero-top" id="home">
         <div>
-          <span class="hero-badge">🍓 Matcha & Berry Digital Corner</span>
+          <span class="hero-badge">🍓 Matcha &amp; Berry Digital Corner</span>
           <h1>Choose your <span>favorite treats</span> today.</h1>
           <p>
             Pilih kategori atau paket layanan digital yang kamu mau, cek stok ke admin, lalu lanjutkan order dengan mudah.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="./produk.html">Lihat Semua Pricelist ↗</a>
-            <button class="btn btn-soft" type="button" id="openRegulations">Regulasi & Garansi</button>
-            <a class="btn btn-berry" href="#review-links">Review & Testi ♡</a>
+            <button class="btn btn-soft" type="button" id="openRegulations">Regulasi &amp; Garansi</button>
+            <a class="btn btn-berry" href="#review-links">Review &amp; Testi ♡</a>
           </div>
         </div>
 
@@ -71,7 +140,7 @@
         <a class="quick-tab" href="#categories">♡ Kategori</a>
         <a class="quick-tab" href="#popular">✦ Menu Pilihan</a>
         <a class="quick-tab" href="#cara-order">✦ Cara Order</a>
-        <a class="quick-tab" href="#review-links">🎀 Testimoni & Contact</a>
+        <a class="quick-tab" href="#review-links">🎀 Testimoni &amp; Contact</a>
       </div>
 
       <!-- CATEGORIES -->
@@ -91,7 +160,7 @@
           </a>
           <a class="cat" href="./produk.html?category=Design%20%26%20Editing">
             <span class="cat-icon">🎨</span>
-            <b>Design & Editing</b>
+            <b>Design &amp; Editing</b>
           </a>
           <a class="cat" href="./produk.html?category=Education">
             <span class="cat-icon">📚</span>
@@ -107,7 +176,7 @@
           </a>
           <a class="cat" href="./produk.html?category=Pulsa%20%26%20Kuota">
             <span class="cat-icon">📱</span>
-            <b>Pulsa & Kuota</b>
+            <b>Pulsa &amp; Kuota</b>
           </a>
         </div>
       </section>
@@ -116,7 +185,7 @@
       <section class="section" id="popular">
         <div class="section-head">
           <div>
-            <h2>Pricelist & Menu Pilihan</h2>
+            <h2>Pricelist &amp; Menu Pilihan</h2>
             <p>Konfirmasi stok dan harga akhir ke admin sebelum pembayaran.</p>
           </div>
           <a class="small-link" href="./produk.html">Buka Katalog ↗</a>
@@ -128,4 +197,67 @@
             <h3>Catatan Sebelum Order</h3>
             <div class="dot-row"><span>Jam operasional</span><span class="dots"></span><b>07.00–00.00 WIB</b></div>
             <div class="dot-row"><span>Estimasi proses</span><span class="dots"></span><b>Maks. 30–45 mnt</b></div>
-            <div class="dot-row"><span>Cek stok & harga</span><span class="dots"
+            <div class="dot-row"><span>Cek stok &amp; harga</span><span class="dots"></span><b>Via WhatsApp</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW TO ORDER -->
+      <section class="section" id="cara-order">
+        <div class="section-head">
+          <div>
+            <h2>Cara Order</h2>
+            <p>Ikuti langkah singkat berikut untuk mulai memesan.</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="dot-row"><span>1. Pilih layanan di pricelist</span><span class="dots"></span><b>Katalog</b></div>
+          <div class="dot-row"><span>2. Konfirmasi stok ke admin</span><span class="dots"></span><b>WhatsApp</b></div>
+          <div class="dot-row"><span>3. Lakukan pembayaran &amp; kirim bukti</span><span class="dots"></span><b>Proses</b></div>
+        </div>
+      </section>
+
+      <!-- REVIEW & CONTACT -->
+      <section class="section" id="review-links">
+        <div class="section-head">
+          <div>
+            <h2>Testimoni &amp; Contact</h2>
+            <p>Cek ulasan pembeli atau hubungi admin secara langsung.</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/628881780693" target="_blank" rel="noopener">Chat Admin (WA) ↗</a>
+          <a class="btn btn-berry" href="./produk.html">Buka Semua Produk ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL REGULASI -->
+  <div id="regulationsModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Regulasi &amp; Garansi</h3>
+        <button type="button" class="btn btn-soft" data-close-modal>Tutup</button>
+      </div>
+      <div class="modal-body">
+        <p>Harap konfirmasi stok dan harga akhir ke admin sebelum melakukan pembayaran. Kirim bukti login dan testimoni sesuai ketentuan garansi yang berlaku.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    const openRegBtn = document.getElementById('openRegulations');
+    const regModal = document.getElementById('regulationsModal');
+    if (openRegBtn && regModal) {
+      openRegBtn.addEventListener('click', () => { regModal.hidden = false; });
+      regModal.querySelectorAll('[data-close-modal]').forEach(el => {
+        el.addEventListener('click', () => { regModal.hidden = true; });
+      });
+    }
+  </script>
+</body>
+</html>
